@@ -44,6 +44,15 @@ function candles(svgW, svgH) {
 window.build = (mode) => {
   candles(1200, 800);
   const g = document.getElementById("ghost"), b = document.getElementById("blk");
+  if (mode.startsWith("plazas")) {
+    g.textContent = "VIP";
+    b.innerHTML = `<div class="big y" style="font-size:110px">BLACK FRIDAY</div>
+      <div class="big w" style="font-size:215px;margin-top:78px">ÚLTIMAS</div>
+      <div class="big" style="font-size:250px;white-space:nowrap"><span class="y">5</span> <span class="w">PLAZAS</span></div>
+      <div class="sm" style="margin-top:30px">en el Grupo VIP · The Cryptons</div>
+      <div class="bar" style="margin-top:22px"><span>Entra en <b>Telegram</b> antes de que vuelen</span><i>The Cryptons VIP <span style="font-size:24px">»»</span></i></div>`;
+    return;
+  }
   if (mode === "historia") {
     g.textContent = "BLACK";
     b.innerHTML = `<div class="sm">En el Grupo VIP llega el</div>
