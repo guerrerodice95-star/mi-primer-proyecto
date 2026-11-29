@@ -22,3 +22,7 @@ tipografía condensada en cursiva, amarillo y negro, y barra de "Confira na lege
 - Fuente Anton (condensada, `@fontsource/anton` de npm) inclinada −8°, amarillo #f2b632 plano (sin degradados ni cristal), grano de papel,
   letras gigantes en contorno detrás y velas reales de BTC del último año (CoinGecko, OHLC de 4 días) como textura.
 - Regenerar: `node shot.js` dentro de `v2/` (fuentes Inter de `../../marca/fonts` en `v2/fonts/`).
+
+### "Últimas 5 plazas" (29/11/2026)
+`v2/vip_plazas_post.png` (1080x1350) y `v2/vip_plazas_historia.png` (1080x1920), mismo estilo: "BLACK FRIDAY / ÚLTIMAS / 5 PLAZAS",
+"en el Grupo VIP · The Cryptons" y barra "Entra en Telegram antes de que vuelen | The Cryptons VIP »»". Regenerar: `node shot.js plazas`.
