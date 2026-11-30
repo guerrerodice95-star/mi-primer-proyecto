@@ -18,3 +18,9 @@ Objetivos de Unai (su tabla del 30/11/2026, "Hoy" son sus cifras redondeadas):
 
 Cada fila entra cada 1,5 s: primero el precio de hoy (rojo) y luego el de 2027 contando hacia arriba (verde) con su %.
 "🔖 GUÁRDALO" a los 8,3 s y pastilla de Instagram a los 10,3 s (debajo de las filas, sin taparlas).
+
+## v2 (11,6 s) — cambios pedidos por Unai
+- Las 5 filas y **todos los precios de hoy desde el primer fotograma**; el de 2027 se desvela uno a uno (cada 1,3 s, desde 0,6 s).
+- **Sin la tarjeta "Mis objetivos 2027"** (el título lo pone él a mano en Instagram; queda hueco arriba).
+- **"HOY" mucho más visible:** rótulos HOY/2027 en pastillas grandes (50 px) y cada precio de hoy en su caja roja (como el NOW de la referencia).
+- "GUÁRDALO" a los 6,9 s y **pastilla de Instagram pegada a Hyperliquid** (`top: 1400px`, la última fila acaba en 1372) a los 8,8 s.

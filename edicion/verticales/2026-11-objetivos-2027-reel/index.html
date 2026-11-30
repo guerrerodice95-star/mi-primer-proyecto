@@ -19,19 +19,19 @@
       #title { left: 70px; right: 70px; top: 190px; padding: 26px 34px; border-radius: 26px; background: #0d1421; border-top: 2px solid #22314f; box-shadow: 0 20px 60px rgba(0,0,0,.55); display: flex; align-items: center; justify-content: space-between; }
       #title b { font-size: 54px; font-weight: 900; letter-spacing: -.01em; }
       #title span { font-size: 26px; font-weight: 800; color: #a1a7bb; }
-      #hdr { left: 70px; right: 70px; top: 360px; display: flex; justify-content: flex-end; gap: 0; font-size: 26px; font-weight: 900; letter-spacing: .12em; }
-      #hdr { padding-right: 26px; } #hdr div { width: 200px; text-align: center; } #hdr div + div { width: 270px; }
+      #hdr { left: 70px; right: 70px; top: 318px; display: flex; justify-content: flex-end; gap: 0; font-size: 50px; font-weight: 900; letter-spacing: .08em; }
+      #hdr { padding-right: 26px; } #hdr div { width: 210px; display: flex; justify-content: center; } #hdr div + div { width: 270px; } #hdr span { padding: 8px 22px; border-radius: 14px; color: #fff; box-shadow: 0 10px 26px rgba(0,0,0,.5); }
       .row { position: absolute; left: 70px; right: 70px; height: 168px; border-radius: 24px; background: rgba(13,20,33,.94); border-top: 2px solid #22314f; box-shadow: 0 16px 44px rgba(0,0,0,.5); display: flex; align-items: center; padding: 0 26px; opacity: 0; }
       .row img { width: 84px; height: 84px; border-radius: 50%; flex: none; }
       .row .nm { margin-left: 20px; flex: 1; min-width: 0; }
       .row .nm b { display: block; font-size: 40px; font-weight: 800; white-space: nowrap; }
       .row .nm span { font-size: 26px; font-weight: 700; color: #a1a7bb; }
-      .row .now { width: 200px; text-align: center; font-size: 42px; font-weight: 900; color: #ff8a93; font-variant-numeric: tabular-nums; }
+      .row .now { width: 210px; display: flex; justify-content: center; } .row .now span { padding: 10px 18px; border-radius: 16px; background: #ea3943; color: #fff; font-size: 42px; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 8px 22px rgba(234,57,67,.45); }
       .row .tg { width: 270px; text-align: center; position: relative; }
       .row .tg b { display: block; white-space: nowrap; font-size: 46px; font-weight: 900; color: #16c784; font-variant-numeric: tabular-nums; opacity: 0; }
       .row .tg i { display: inline-block; margin-top: 4px; padding: 4px 14px; border-radius: 10px; background: #16c784; color: #04140c; font-style: normal; font-size: 26px; font-weight: 900; opacity: 0; }
       #save { right: 60px; top: 1430px; padding: 16px 30px; border-radius: 18px; background: #f0d488; color: #1a1408; font-size: 40px; font-weight: 900; transform: rotate(-4deg); box-shadow: 0 14px 34px rgba(0,0,0,.55); }
-      #ig { position: absolute; left: 90px; right: 90px; top: 1600px; height: 150px; border-radius: 34px; background: #ffffff; opacity: 0;
+      #ig { position: absolute; left: 90px; right: 90px; top: 1400px; height: 150px; border-radius: 34px; background: #ffffff; opacity: 0;
         display: flex; align-items: center; padding: 0 26px; gap: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
       #ig img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 4px #fff, 0 0 0 7px #d62976; }
       #igName { flex: 1; font-weight: 800; font-size: 40px; color: #111; letter-spacing: -0.01em; white-space: nowrap; }
@@ -45,11 +45,11 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="13.0" data-width="1080" data-height="1920">
-      <video id="bg" class="clip" data-start="0" data-duration="13.0" data-track-index="0" src="assets/bg.mp4" muted playsinline></video>
-      <div id="shade" class="clip" data-start="0" data-duration="13.0" data-track-index="1"></div>
-      <div id="fx" class="clip" data-start="0" data-duration="13.0" data-track-index="2"></div>
-      <div id="pCta" class="clip" data-start="10.3" data-duration="2.70" data-track-index="3">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11.6" data-width="1080" data-height="1920">
+      <video id="bg" class="clip" data-start="0" data-duration="11.6" data-track-index="0" src="assets/bg.mp4" muted playsinline></video>
+      <div id="shade" class="clip" data-start="0" data-duration="11.6" data-track-index="1"></div>
+      <div id="fx" class="clip" data-start="0" data-duration="11.6" data-track-index="2"></div>
+      <div id="pCta" class="clip" data-start="8.8" data-duration="2.80" data-track-index="3">
         <div id="ig">
           <img src="assets/perfil.png" alt="" />
           <div id="igName"></div>
@@ -67,44 +67,42 @@
       const fx = $("#fx");
       const mk = (html, cls, style, id) => { const d = document.createElement("div"); if (cls) d.className = cls; if (style) d.style.cssText = style; if (id) d.id = id; d.innerHTML = html; fx.appendChild(d); return d; };
       const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " $";
-      const title = mk(`<b>Mis objetivos 2027 📈</b><span>THE CRYPTONS</span>`, "ov", "", "title");
-      tl.set(title, { opacity: 1 }, 0);
-      const hdr = mk(`<div style="color:#ff8a93">HOY</div><div style="color:#16c784">2027</div>`, "ov", "", "hdr");
+      const hdr = mk(`<div><span style="background:#ea3943">HOY</span></div><div><span style="background:#16c784;color:#04140c">2027</span></div>`, "ov", "", "hdr");
       tl.set(hdr, { opacity: 1 }, 0);
       // Unai's own targets (his table, 30/11/2026)
       const R = [["btc", "Bitcoin", "BTC", 59000, 120000, "+103,4 %"], ["sol", "Solana", "SOL", 70, 200, "+185,7 %"], ["nvda", "NVIDIA", "NVDA", 150, 300, "+100 %"],
                  ["gold", "Oro", "XAU", 3600, 5000, "+38,9 %"], ["hype", "Hyperliquid", "HYPE", 65, 140, "+115,4 %"]];
       R.forEach(([id, n, s, a, b, p], i) => {
-        const r = mk(`<img src="assets/logos/${id}.png"><div class="nm"><b>${n}</b><span>${s}</span></div><div class="now">${fmt(a)}</div><div class="tg"><b>${fmt(a)}</b><i>${p}</i></div>`, "row", `top:${420 + i * 196}px;`);
-        const t = 0.35 + i * 1.5, tb = r.querySelector(".tg b"), pi = r.querySelector(".tg i"), o = { v: a };
-        tl.fromTo(r, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, t);
-        tl.set(tb, { opacity: 1 }, t + 0.65);
-        tl.to(o, { v: b, duration: 0.6, ease: "power2.out", onUpdate: () => { tb.textContent = fmt(o.v); } }, t + 0.65);
-        tl.call(() => { tb.textContent = fmt(a); }, null, t + 0.64);
-        tl.fromTo(pi, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t + 1.2);
-        tl.fromTo(r, { boxShadow: "0 0 0 3px #16c784, 0 0 40px rgba(22,199,132,.5)" }, { boxShadow: "0 16px 44px rgba(0,0,0,.5)", duration: 0.6, immediateRender: false }, t + 1.2);
+        const r = mk(`<img src="assets/logos/${id}.png"><div class="nm"><b>${n}</b><span>${s}</span></div><div class="now"><span>${fmt(a)}</span></div><div class="tg"><b>${fmt(a)}</b><i>${p}</i></div>`, "row", `top:${420 + i * 196}px;`);
+        const t = 0.3 + i * 1.3, tb = r.querySelector(".tg b"), pi = r.querySelector(".tg i"), o = { v: a };
+        tl.set(r, { opacity: 1 }, 0);
+        tl.set(tb, { opacity: 1 }, t + 0.3);
+        tl.to(o, { v: b, duration: 0.6, ease: "power2.out", onUpdate: () => { tb.textContent = fmt(o.v); } }, t + 0.3);
+        tl.call(() => { tb.textContent = fmt(a); }, null, t + 0.29);
+        tl.fromTo(pi, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t + 0.85);
+        tl.fromTo(r, { boxShadow: "0 0 0 3px #16c784, 0 0 40px rgba(22,199,132,.5)" }, { boxShadow: "0 16px 44px rgba(0,0,0,.5)", duration: 0.6, immediateRender: false }, t + 0.85);
       });
       const save = mk(`🔖 GUÁRDALO`, "ov", "", "save");
-      tl.fromTo(save, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.in" }, 8.3);
-      tl.to(save, { opacity: 0, duration: 0.2 }, 10.1);
+      tl.fromTo(save, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.in" }, 6.9);
+      tl.to(save, { opacity: 0, duration: 0.2 }, 8.6);
       // ---------- CTA ----------
       const NAME = "@TheCryptons_";
       NAME.split("").forEach((ch) => { const sp = document.createElement("span"); sp.textContent = ch; $("#igName").appendChild(sp); });
-      tl.fromTo("#ig", { opacity: 0, y: 80, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 10.30);
-      $$("#igName span").forEach((sp, i) => tl.fromTo(sp, { opacity: 0, y: -26 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(3)" }, 10.42 + i * 0.016));
-      const BX = 750, BY = 1675, SX = 920;
-      tl.fromTo("#tap", { opacity: 0, x: BX + 120, y: BY + 220 }, { opacity: 1, x: BX - 6, y: BY - 4, duration: 0.32, ease: "power2.inOut" }, 10.65);
-      tl.to("#tap", { scale: 0.82, duration: 0.07, yoyo: true, repeat: 1 }, 11.02);
-      tl.to("#igBtn", { scale: 0.92, duration: 0.07, yoyo: true, repeat: 1 }, 11.02);
-      tl.fromTo("#ripple", { opacity: 1, x: BX - 30, y: BY - 30, scale: 0.4 }, { opacity: 0, scale: 2.4, duration: 0.5, ease: "power2.out" }, 11.04);
-      tl.to("#igBtn .on", { opacity: 1, duration: 0.1 }, 11.08);
-      tl.to("#tap", { x: SX - 6, duration: 0.28, ease: "power2.inOut" }, 11.32);
-      tl.to("#tap", { scale: 0.82, duration: 0.07, yoyo: true, repeat: 1 }, 11.62);
-      tl.to("#igSave", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1 }, 11.62);
-      tl.fromTo("#ripple", { opacity: 1, x: SX - 30, y: BY - 30, scale: 0.4 }, { opacity: 0, scale: 2.2, duration: 0.5, ease: "power2.out", immediateRender: false }, 11.64);
-      tl.to("#bmk", { attr: { fill: "#111" }, duration: 0.1 }, 11.66);
-      tl.to("#tap", { opacity: 0, duration: 0.3 }, 12.00);
-      tl.set({}, {}, 13.0);
+      tl.fromTo("#ig", { opacity: 0, y: 80, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 8.80);
+      $$("#igName span").forEach((sp, i) => tl.fromTo(sp, { opacity: 0, y: -26 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(3)" }, 8.92 + i * 0.016));
+      const BX = 750, BY = 1475, SX = 920;
+      tl.fromTo("#tap", { opacity: 0, x: BX + 120, y: BY + 220 }, { opacity: 1, x: BX - 6, y: BY - 4, duration: 0.32, ease: "power2.inOut" }, 9.15);
+      tl.to("#tap", { scale: 0.82, duration: 0.07, yoyo: true, repeat: 1 }, 9.52);
+      tl.to("#igBtn", { scale: 0.92, duration: 0.07, yoyo: true, repeat: 1 }, 9.52);
+      tl.fromTo("#ripple", { opacity: 1, x: BX - 30, y: BY - 30, scale: 0.4 }, { opacity: 0, scale: 2.4, duration: 0.5, ease: "power2.out" }, 9.54);
+      tl.to("#igBtn .on", { opacity: 1, duration: 0.1 }, 9.58);
+      tl.to("#tap", { x: SX - 6, duration: 0.28, ease: "power2.inOut" }, 9.82);
+      tl.to("#tap", { scale: 0.82, duration: 0.07, yoyo: true, repeat: 1 }, 10.12);
+      tl.to("#igSave", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1 }, 10.12);
+      tl.fromTo("#ripple", { opacity: 1, x: SX - 30, y: BY - 30, scale: 0.4 }, { opacity: 0, scale: 2.2, duration: 0.5, ease: "power2.out", immediateRender: false }, 10.14);
+      tl.to("#bmk", { attr: { fill: "#111" }, duration: 0.1 }, 10.16);
+      tl.to("#tap", { opacity: 0, duration: 0.3 }, 10.50);
+      tl.set({}, {}, 11.6);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
