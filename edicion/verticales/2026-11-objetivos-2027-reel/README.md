@@ -24,3 +24,8 @@ Cada fila entra cada 1,5 s: primero el precio de hoy (rojo) y luego el de 2027 c
 - **Sin la tarjeta "Mis objetivos 2027"** (el título lo pone él a mano en Instagram; queda hueco arriba).
 - **"HOY" mucho más visible:** rótulos HOY/2027 en pastillas grandes (50 px) y cada precio de hoy en su caja roja (como el NOW de la referencia).
 - "GUÁRDALO" a los 6,9 s y **pastilla de Instagram pegada a Hyperliquid** (`top: 1400px`, la última fila acaba en 1372) a los 8,8 s.
+
+## v3 — cambios pedidos por Unai
+- **Sin porcentajes** (no le gustan).
+- El precio de 2027 en caja verde **del mismo tamaño** que la caja roja de hoy (40 px), con 12 px de separación.
+- El precio de 2027 **aparece de golpe** (sin contador que crece), con un pop y un destello verde en la fila.
