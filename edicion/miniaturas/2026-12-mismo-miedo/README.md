@@ -8,3 +8,7 @@
 - **Calaveras 💀** en los círculos de cada mínimo (pedido de Unai).
 - Título "MISMO" blanco + "MIEDO" rojo en Anton con contorno negro; fondo rojo oscuro con humo y viñeta.
 Regenerar: `node shot.js miniatura_mismo_miedo.png` en esta carpeta.
+
+v2 (`miniatura_mismo_miedo_v2.png`): **la persona brilla menos** (resplandor al 55 %, filo claro al 35 %, sin el halo blanco y brillo 0,95)
+y **el hombro izquierdo entero**: en la v1, al limpiar un resto de la gráfica antigua junto a la mano, se recortó por error una franja
+vertical del hombro; ahora la limpieza solo afecta a la zona de arriba (y < 680 px del original).
