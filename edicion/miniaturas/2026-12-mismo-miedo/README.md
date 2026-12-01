@@ -12,3 +12,6 @@ Regenerar: `node shot.js miniatura_mismo_miedo.png` en esta carpeta.
 v2 (`miniatura_mismo_miedo_v2.png`): **la persona brilla menos** (resplandor al 55 %, filo claro al 35 %, sin el halo blanco y brillo 0,95)
 y **el hombro izquierdo entero**: en la v1, al limpiar un resto de la gráfica antigua junto a la mano, se recortó por error una franja
 vertical del hombro; ahora la limpieza solo afecta a la zona de arriba (y < 680 px del original).
+
+v3 (`miniatura_mismo_miedo_v3.png`, la buena): Unai con **su color original** (`person_orig.png`, sin contraste/color/brillo añadidos; "seguía pálido").
+Comprobado: media RGB de la cara 163/98/84 frente a 164/100/85 en su portada. Resplandor rojo y filo de luz suaves como en la v2.
