@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Anton"; src: url(fonts/anton-latin-400-normal.woff2); }
+@font-face { font-family: "Inter"; font-weight: 900; src: url(fonts/inter-latin-900-normal.woff2); }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:1280px; height:720px; overflow:hidden; background:#0d0000; }
+#c { position:relative; width:1280px; height:720px; overflow:hidden;
+  background: radial-gradient(60% 70% at 38% 55%, #6a0507 0%, #2a0102 55%, #0d0000 100%); }
+.smoke { position:absolute; inset:0; opacity:.55; mix-blend-mode:screen; }
+.vig { position:absolute; inset:0; background: radial-gradient(120% 100% at 45% 50%, transparent 55%, rgba(0,0,0,.75) 100%); }
+img.abs { position:absolute; }
+h1 { position:absolute; left:34px; top:6px; font-family:"Anton"; font-weight:400; font-size:178px; line-height:1; letter-spacing:.005em; white-space:nowrap;
+  -webkit-text-stroke: 4px #000; paint-order: stroke fill; filter: drop-shadow(0 8px 0 rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(0,0,0,.7)); }
+h1 .w { color:#fff; } h1 .r { color:#ff1a1a; text-shadow: 0 0 40px rgba(255,30,30,.55); }
+svg#ch { position:absolute; left:0; top:0; width:1280px; height:720px; overflow:visible; }
+.yr { font-family:"Inter"; font-weight:900; font-size:46px; fill:#fff; stroke:#000; stroke-width:7; paint-order:stroke; }
+.q { font-family:"Inter"; font-weight:900; font-size:96px; fill:#fff; stroke:#000; stroke-width:8; paint-order:stroke; }
+.sk { position:absolute; width:62px; height:62px; margin:-31px 0 0 -31px; border-radius:50%; background:#1a0000; border:5px solid #ff2a2a; box-shadow:0 0 22px rgba(255,40,40,.9); display:flex; align-items:center; justify-content:center; font-size:36px; }
+</style></head><body><div id="c">
+<svg class="smoke" width="1280" height="720"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .02  0 0 0 0 .02  0 0 0 1.1 -.45"/></filter><rect width="1280" height="720" filter="url(#n)"/></svg>
+<div class="vig"></div>
+<svg id="ch" viewBox="0 0 1280 720">
+  <defs>
+    <filter id="gg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3dff4a"/></marker>
+  </defs>
+  <g id="legs" filter="url(#gg)"></g>
+</svg>
+<img class="abs" src="glow.png" style="left:530px;top:-166px;width:932px">
+<img class="abs" src="person_enh.png" style="left:690px;top:-6px;width:612px;filter:drop-shadow(0 0 2px rgba(255,220,210,.6))">
+<img class="abs" src="rim.png" style="left:530px;top:-166px;width:932px;mix-blend-mode:screen">
+<h1><span class="w">MISMO</span> <span class="r">MIEDO</span></h1>
+<div id="sk"></div>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg", G=document.getElementById("legs");
+const L=[[78,610],[200,455],[285,540],[405,360],[490,450],[615,250],[690,345]];   // lows (even idx) rise every cycle
+const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||G).appendChild(e);return e;};
+for(let i=0;i<L.length-1;i++){const [x1,y1]=L[i],[x2,y2]=L[i+1],up=y2<y1;
+  if(up){ // jagged green rally with arrow
+    const pts=[];const n=7;for(let k=0;k<=n;k++){const t=k/n;let x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;if(k>0&&k<n)y+= (k%2?10:-6);pts.push(x.toFixed(1)+","+y.toFixed(1));}
+    sv("polyline",{points:pts.join(" "),fill:"none",stroke:"#3dff4a","stroke-width":11,"stroke-linejoin":"round","stroke-linecap":"round","marker-end":"url(#ah)"});
+  } else sv("line",{x1,y1,x2,y2,stroke:"#ff3030","stroke-width":10,"stroke-linecap":"round"});
+}
+// next leg: dashed green rally after 2026
+sv("line",{x1:L[6][0],y1:L[6][1],x2:770,y2:215,stroke:"#3dff4a","stroke-width":9,"stroke-dasharray":"18 14","stroke-linecap":"round","marker-end":"url(#ah)",opacity:.95});
+const C=document.getElementById("ch");
+[["2018",0],["2020",2],["2022",4],["2026",6]].forEach(([y,i])=>{const t=sv("text",{x:L[i][0],y:L[i][1]+80,"text-anchor":"middle",class:"yr"},C);t.textContent=y;
+  const s=document.createElement("div");s.className="sk";s.style.left=L[i][0]+"px";s.style.top=L[i][1]+"px";s.textContent="💀";document.getElementById("sk").appendChild(s);});
+const q=sv("text",{x:785,y:330,class:"q"},C); q.textContent="?";
+</script></body></html>
