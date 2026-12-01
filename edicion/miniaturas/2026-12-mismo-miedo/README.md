@@ -15,3 +15,6 @@ vertical del hombro; ahora la limpieza solo afecta a la zona de arriba (y < 680 
 
 v3 (`miniatura_mismo_miedo_v3.png`, la buena): Unai con **su color original** (`person_orig.png`, sin contraste/color/brillo añadidos; "seguía pálido").
 Comprobado: media RGB de la cara 163/98/84 frente a 164/100/85 en su portada. Resplandor rojo y filo de luz suaves como en la v2.
+
+v4 (`miniatura_mismo_miedo_v4.png`, la elegida): sobre su color original, **un poco de moreno** (tonos medios −7 % de luz, verde −3,5 %,
+azul −8 %, saturación ×1,05) y **un pelín de contraste** (×1,05). `person_tan.png`.
