@@ -10,3 +10,7 @@
   (sin nombres ni emails), enlace a los testimonios en vídeo (youtu.be/MxZPLqH51j0) y botón a **t.me/thecryptonsVIP** con
   "escribe VIP y te regalamos un descuento especial por venir desde el PDF". Aviso legal al pie.
 Regenerar: `python3 build.py && node topdf.js Directorio_Herramientas_The_Cryptons.pdf`.
+
+v2: **testimonios con capturas reales** de Telegram (`tes/s1–s4.jpg`) en vez de tarjetas de texto, con los emails, usuarios, códigos de
+invitación y QR **difuminados**; tarjeta "Mira más testimonios en vídeo". **Botón con aspecto de botón**: píldora dorada con relieve y halo,
+icono de Telegram, "QUIERO ENTRAR AL VIP", pastilla "PINCHA AQUÍ →" y un cursor encima; texto previo "👇 Pincha en el botón y escríbenos VIP".
