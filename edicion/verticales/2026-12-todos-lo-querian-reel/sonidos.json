@@ -1,0 +1,62 @@
+[
+ {
+  "sonido": "whoosh",
+  "segundo": 0.05,
+  "volumen": 0.06
+ },
+ {
+  "sonido": "pop",
+  "segundo": 2.86,
+  "volumen": 0.15
+ },
+ {
+  "sonido": "whoosh",
+  "segundo": 3.82,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "pop",
+  "segundo": 7.04,
+  "volumen": 0.15
+ },
+ {
+  "sonido": "whoosh",
+  "segundo": 8.46,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "pop",
+  "segundo": 12.12,
+  "volumen": 0.15
+ },
+ {
+  "sonido": "whoosh",
+  "segundo": 13.64,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "pop",
+  "segundo": 16.82,
+  "volumen": 0.15
+ },
+ {
+  "sonido": "whoosh",
+  "segundo": 17.45,
+  "volumen": 0.08
+ },
+ {
+  "sonido": "pop",
+  "segundo": 19.82,
+  "volumen": 0.14
+ },
+ {
+  "sonido": "click",
+  "segundo": 22.82,
+  "volumen": 0.15
+ },
+ {
+  "sonido": "click",
+  "segundo": 23.42,
+  "volumen": 0.15
+ }
+]
