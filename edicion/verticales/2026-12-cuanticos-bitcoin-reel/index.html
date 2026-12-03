@@ -210,6 +210,12 @@
       // natural video: no camera motion, original colour; only news screenshots + two glass chips
       const mk = (html, cls, style) => { const d = document.createElement("div"); if (cls) d.className = cls; if (style) d.style.cssText = style; d.innerHTML = html || ""; $("#fx").appendChild(d); return d; };
       tl.set("#fw", { scale: 1, x: 0, y: 0 }, 0);
+      // two dry punch-ins (no other camera motion)
+      tl.set("#fw", { scale: 1.220, x: -119, y: -132 }, 10.0);
+      tl.to("#fw", { scale: 1.260, x: -140, y: -156, duration: 2.3, ease: "none" }, 10.02);
+      tl.set("#fw", { scale: 1, x: 0, y: 0 }, 12.5);
+      tl.set("#fw", { scale: 1.200, x: -108, y: -120 }, 46.8);
+      tl.to("#fw", { scale: 1.300, x: -162, y: -180, duration: 6.9, ease: "none" }, 46.82);
       const shot = (src, t0, t1, st) => { const e = mk(`<img src="assets/${src}" style="width:100%;display:block;border-radius:22px">`, "ov", st + "border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.18);overflow:hidden;");
         tl.fromTo(e, { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out" }, t0); tl.to(e, { opacity: 0, duration: 0.25 }, t1); return e; };
       shot("elon.png", 3.1, 9.85, "left:150px;right:150px;top:1100px;");
