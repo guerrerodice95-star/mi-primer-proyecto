@@ -1,0 +1,35 @@
+      // ================= interview: full face, wide while listening, punch-in on answers; glass coin chips =================
+      const TL = __TL__;
+      const mk = (html, cls, style) => { const d = document.createElement("div"); if (cls) d.className = cls; if (style) d.style.cssText = style; d.innerHTML = html || ""; $("#fx").appendChild(d); return d; };
+      const FL = 1920 / 1404, IN = FL * 1.12, HT = 200;
+      const fx = (s, x) => Math.min(0, Math.max(1080 - 1728 * s, 540 - s * x));
+      const yOf = (s) => (s === FL ? 0 : (FL - s) * HT);
+      const near = (t) => FACE.reduce((b, f) => (Math.abs(f.t - t) < Math.abs(b.t - t) ? f : b), FACE[0]).x;
+      const sAt = (t) => { const seg = TL.segs.find((sg) => t >= sg[1] && t < sg[2]); return seg && seg[0] === "answer" ? IN : FL; };
+      tl.set("#fw", { scale: FL, x: fx(FL, near(0)), y: 0 }, 0);
+      FACE.forEach((f, i) => { if (!i) return; const p = FACE[i - 1]; const s = sAt(p.t); if (sAt(f.t) !== s) return;
+        tl.to("#fw", { x: fx(s, f.x), duration: f.t - p.t, ease: "none" }, p.t); });
+      TL.segs.forEach((sg) => { if (sg[0] === "listen2") return; const s = sg[0] === "answer" ? IN : FL;
+        tl.set("#fw", { scale: s, y: yOf(s), x: fx(s, near(sg[1] + 0.05)) }, sg[1]); });
+      // coin chips (glass, camera still)
+      const chip = (logo, name, sub, t0, t1, pos) => { const e = mk(`<img src="assets/logos/${logo}.png"><div><b>${name}</b>${sub ? `<small>${sub}</small>` : ""}</div>`, "coin", pos);
+        tl.fromTo(e, { opacity: 0, scale: 0.6, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2.2)" }, t0);
+        tl.to(e, { opacity: 0, y: -16, duration: 0.25 }, t1); return e; };
+      const L = "left:60px;", Rr = "right:60px;";
+      chip("sol", "SOLANA", "apuesta 1", 3.06, 5.22, L + "top:250px");
+      chip("hype", "HYPE", "apuesta 2", 3.65, 5.22, Rr + "top:380px");
+      chip("btc", "BITCOIN", "la principal · sin duda", 14.17, 14.97, L + "top:300px");
+      chip("hype", "HYPE", "más potencial próximo ciclo", 23.08, 24.58, Rr + "top:300px");
+      chip("xrp", "XRP", "", 30.14, 31.99, L + "top:220px");
+      chip("bnb", "BNB", "", 30.62, 31.99, Rr + "top:340px");
+      chip("link", "CHAINLINK", "", 31.44, 31.99, L + "top:460px");
+      chip("doge", "DOGECOIN", "para especular", 35.82, 37.97, L + "top:260px");
+      chip("pepe", "PEPE", "la ranita", 37.32, 37.97, Rr + "top:400px");
+      const ch = mk(`<span style="font-size:64px">🦗</span><div><b>CHICHARRAS</b><small>buscan el x100…</small></div>`, "coin", L + "top:260px");
+      tl.fromTo(ch, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.30)" }, 41.52);
+      const nb = mk(`<span style="font-size:60px">🚫</span><div><b>NADIE TE COMPRA</b><small>cuando quieres vender</small></div>`, "coin", Rr + "top:420px");
+      tl.fromTo(nb, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.30)" }, 45.76);
+      tl.to([ch, nb], { opacity: 0, duration: 0.25 }, 47.31);
+      const yt = mk(`<span style="font-size:60px">💬</span><div><b>¿Y PARA TI?</b><small>te leo en comentarios 👇</small></div>`, "coin", L + "top:260px");
+      tl.fromTo(yt, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.30)" }, 47.42);
+      tl.to(yt, { opacity: 0, duration: 0.25 }, 49.86);

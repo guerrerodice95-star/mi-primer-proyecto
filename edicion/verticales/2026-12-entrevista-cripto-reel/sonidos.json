@@ -1,0 +1,72 @@
+[
+ {
+  "sonido": "pop",
+  "segundo": 3.06,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "pop",
+  "segundo": 3.65,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "ding",
+  "segundo": 14.17,
+  "volumen": 0.1
+ },
+ {
+  "sonido": "pop",
+  "segundo": 23.08,
+  "volumen": 0.13
+ },
+ {
+  "sonido": "pop",
+  "segundo": 30.14,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "pop",
+  "segundo": 30.62,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "pop",
+  "segundo": 31.44,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "pop",
+  "segundo": 35.82,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "pop",
+  "segundo": 37.32,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "pop",
+  "segundo": 41.52,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "glitch",
+  "segundo": 45.76,
+  "volumen": 0.06
+ },
+ {
+  "sonido": "pop",
+  "segundo": 47.42,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "click",
+  "segundo": 50.68,
+  "volumen": 0.15
+ },
+ {
+  "sonido": "click",
+  "segundo": 51.28,
+  "volumen": 0.15
+ }
+]
