@@ -18,3 +18,9 @@ icono de Telegram, "QUIERO ENTRAR AL VIP", pastilla "PINCHA AQUÍ →" y un curs
 ## Versión para alumnos VIP
 `Directorio_Herramientas_The_Cryptons_VIP.pdf`: 4 páginas, **sin la página de venta del VIP** ni enlaces a Telegram/descuento;
 en la portada pone "Material exclusivo para alumnos de The Cryptons VIP". Regenerar: `python3 build_vip.py && node topdf_vip.js Directorio_Herramientas_The_Cryptons_VIP.pdf`.
+Ahora con **3 regalos** (págs. 5–7, `extra_pages.py`):
+1. **Checklist antes de comprar cualquier cripto**: 10 preguntas con casilla, la herramienta del directorio donde mirarlo y la bandera roja
+   (umbrales orientativos), más "Mi plan antes de pulsar comprar" para rellenar.
+2. **Mis 5 favoritas y cómo las uso**: TradingView, Coinglass, DefiLlama, DexScreener y Arkham, con "para qué la uso" y "mi truco".
+   **Pendiente de que Unai confirme la lista y los textos** (escritos en su voz, propuestos).
+3. **Cómo detectar un rug en 2 minutos**: DexScreener → RugCheck → Bubblemaps → Solscan (30 s cada uno), semáforo verde/amarillo/rojo y aviso.
