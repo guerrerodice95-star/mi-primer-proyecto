@@ -24,3 +24,5 @@ Ahora con **3 regalos** (págs. 5–7, `extra_pages.py`):
 2. **Mis 5 favoritas y cómo las uso**: TradingView, Coinglass, DefiLlama, DexScreener y Arkham, con "para qué la uso" y "mi truco".
    **Pendiente de que Unai confirme la lista y los textos** (escritos en su voz, propuestos).
 3. **Cómo detectar un rug en 2 minutos**: DexScreener → RugCheck → Bubblemaps → Solscan (30 s cada uno), semáforo verde/amarillo/rojo y aviso.
+
+Quitada la página 7 (guía anti-rug) a petición de Unai: el PDF VIP queda en 6 páginas (directorio + checklist + 5 favoritas). La guía sigue en `extra_pages.py` (`rug()`) por si se recupera.
