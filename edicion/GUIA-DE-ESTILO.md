@@ -42,6 +42,7 @@ Lo que le gusta a Unai, aprendido de sus correcciones. **Leer antes de editar cu
 
 ## Noticias e imágenes reales
 
+- **Las capturas (tweets, noticias) nunca tapan la cara**: debajo de la barbilla, y si chocan con los subtítulos, se bajan los subtítulos mientras salen.
 - Cuando hable de una noticia: **captura real** del medio (mejor estadounidense: NYT, CNBC…) y **subrayar** las frases mientras las dice.
 - Fotos reales de personas (Wikimedia Commons), no las mismas que la referencia. No inventar fotos ni titulares.
 - Si un dato es una sospecha (p. ej. "espía"), en pantalla poner "presunta" / "según…".
