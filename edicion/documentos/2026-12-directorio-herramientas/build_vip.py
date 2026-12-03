@@ -71,6 +71,5 @@ html = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Dir
 {page(4, cat("c5") + cat("c6"))}
 {page(5, checklist())}
 {page(6, favs())}
-{page(7, rug())}
 </body></html>'''
 open("doc_vip.html", "w").write(html)
