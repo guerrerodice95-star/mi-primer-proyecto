@@ -113,3 +113,32 @@ h2 { font-size: 19pt; } .sub { font-size: 9.5pt; } .kick { font-size: 8pt; }
 .pre { margin-top: 3.5mm; } .gift { margin-top: 5mm; } .disc { bottom: 13mm; }
 .vip .vh { margin-top: 1.5mm; } .stats { margin-top: 3.5mm; } .two { margin-top: 3.5mm; } .tt { margin-top: 4mm; }
 .shots img { height: 55mm; } .shots img:nth-child(2) { object-position: bottom; }
+/* gift pages */
+.ckh { display: grid; grid-template-columns: 7mm 1.25fr .8fr 1fr; gap: 3mm; margin-top: 5mm; padding: 0 3mm 2mm; font-size: 7.4pt; font-weight: 800; letter-spacing: .14em; color: var(--gold); text-transform: uppercase; border-bottom: 1px solid var(--line); }
+.ck { display: grid; grid-template-columns: 7mm 1.25fr .8fr 1fr; gap: 3mm; align-items: center; padding: 3mm; border-bottom: 1px solid rgba(255,255,255,.06); }
+.ck:nth-child(odd) { background: rgba(255,255,255,.02); }
+.bx { width: 5.5mm; height: 5.5mm; border: 1.6px solid var(--gold); border-radius: 2px; }
+.cq b { display: block; font-size: 10pt; color: var(--ink); } .cq span { font-size: 8.4pt; color: #b9b2a1; }
+.ctool { font-size: 8.6pt; font-weight: 700; color: var(--gold2); }
+.cflag { font-size: 8.2pt; color: #ffb0a8; line-height: 1.35; }
+.plan { margin-top: 6mm; padding: 4mm 5mm; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.plan b { font-family: "Cinzel"; font-size: 11pt; color: var(--gold2); }
+.pl { display: flex; align-items: flex-end; gap: 3mm; margin-top: 4mm; font-size: 9pt; color: #cfc8b6; } .pl i { flex: 1; border-bottom: 1px dashed rgba(255,255,255,.35); height: 4mm; }
+.favs { margin-top: 5mm; } .fav { display: flex; gap: 4.5mm; padding: 4.6mm 5mm; margin-bottom: 4mm; background: var(--card); border: 1px solid rgba(255,255,255,.07); border-radius: 6px; }
+.fn { flex: none; width: 12mm; height: 12mm; border-radius: 50%; background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #1a1408; font-family: "Cinzel"; font-weight: 900; font-size: 16pt; display: flex; align-items: center; justify-content: center; }
+.fb { flex: 1; } .fav .ct b { font-size: 13pt; } .fav p { font-size: 9.6pt; line-height: 1.45; color: #d3ccba; margin-top: 2mm; } .fav p em { font-style: normal; font-weight: 700; color: var(--ink); }
+.fav .tip { padding: 2mm 3mm; border-radius: 4px; background: rgba(216,178,80,.08); border-left: 2px solid var(--gold); }
+.steps { margin-top: 5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.st { display: flex; gap: 3.5mm; padding: 4mm; background: var(--card); border: 1px solid rgba(255,255,255,.07); border-radius: 6px; }
+.sn { flex: none; width: 10mm; height: 10mm; border-radius: 50%; border: 1.6px solid var(--gold); color: var(--gold2); font-family: "Cinzel"; font-weight: 900; font-size: 13pt; display: flex; align-items: center; justify-content: center; }
+.sb { flex: 1; } .st .ct b { font-size: 12pt; } .tm { font-size: 8pt; font-weight: 800; color: var(--mut); }
+.st ul { margin-top: 2.5mm; list-style: none; } .st li { position: relative; padding-left: 4mm; font-size: 9pt; line-height: 1.4; color: #d3ccba; margin-top: 1.2mm; } .st li::before { content: "□"; position: absolute; left: 0; color: var(--gold); }
+.cflag.big { margin-top: 3mm; padding: 2mm 2.5mm; border-radius: 4px; background: rgba(255,107,94,.08); font-size: 8.6pt; }
+.sem { margin-top: 6mm; display: grid; grid-template-columns: repeat(3,1fr); gap: 3mm; }
+.sem div { padding: 3.5mm; border-radius: 6px; font-size: 8.8pt; line-height: 1.4; color: #d3ccba; } .sem b { display: block; font-size: 10pt; margin-bottom: 1mm; }
+.sg { background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.35); } .sg b { color: var(--g); }
+.sy { background: rgba(240,194,74,.08); border: 1px solid rgba(240,194,74,.35); } .sy b { color: var(--f); }
+.sr { background: rgba(255,107,94,.08); border: 1px solid rgba(255,107,94,.35); } .sr b { color: var(--p); }
+.note { margin-top: 5mm; font-size: 8.6pt; color: var(--mut); font-style: italic; }
+.steps { gap: 5mm; margin-top: 6mm; } .st { padding: 5.5mm 5mm; min-height: 72mm; } .st .ct b { font-size: 13.5pt; } .st li { font-size: 10.2pt; margin-top: 2mm; }
+.cflag.big { font-size: 9.6pt; margin-top: 4mm; padding: 2.6mm 3mm; } .sem { margin-top: 7mm; } .sem div { font-size: 9.8pt; padding: 4.5mm; } .sem b { font-size: 11pt; } .note { font-size: 9.4pt; margin-top: 6mm; }

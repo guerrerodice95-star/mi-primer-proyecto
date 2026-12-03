@@ -1,4 +1,5 @@
 import json
+from extra_pages import checklist, favs, rug
 T = {  # name, url, tier, short description
  "c1": ("Categoría 01", "Análisis fundamental cripto", "Qué gana el protocolo, cuánto vale y cuánto token se va a soltar.", [
    ("DefiLlama","defillama.com","G","TVL, comisiones, ingresos y desbloqueos de miles de protocolos."),
@@ -68,5 +69,8 @@ html = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Dir
 {page(2, cat("c1") + cat("c2"))}
 {page(3, cat("c3") + cat("c4"))}
 {page(4, cat("c5") + cat("c6"))}
+{page(5, checklist())}
+{page(6, favs())}
+{page(7, rug())}
 </body></html>'''
 open("doc_vip.html", "w").write(html)
