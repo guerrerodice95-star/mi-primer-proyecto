@@ -14,3 +14,7 @@ Regenerar: `python3 build.py && node topdf.js Directorio_Herramientas_The_Crypto
 v2: **testimonios con capturas reales** de Telegram (`tes/s1–s4.jpg`) en vez de tarjetas de texto, con los emails, usuarios, códigos de
 invitación y QR **difuminados**; tarjeta "Mira más testimonios en vídeo". **Botón con aspecto de botón**: píldora dorada con relieve y halo,
 icono de Telegram, "QUIERO ENTRAR AL VIP", pastilla "PINCHA AQUÍ →" y un cursor encima; texto previo "👇 Pincha en el botón y escríbenos VIP".
+
+## Versión para alumnos VIP
+`Directorio_Herramientas_The_Cryptons_VIP.pdf`: 4 páginas, **sin la página de venta del VIP** ni enlaces a Telegram/descuento;
+en la portada pone "Material exclusivo para alumnos de The Cryptons VIP". Regenerar: `python3 build_vip.py && node topdf_vip.js Directorio_Herramientas_The_Cryptons_VIP.pdf`.
