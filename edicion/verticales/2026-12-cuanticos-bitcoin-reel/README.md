@@ -8,3 +8,6 @@ Vídeo natural: **sin movimientos de cámara y sin tocar el color** (sin filtro;
   criptografía post-cuántica), debajo de la cara; subtítulos bajan 330 px.
 - 51,88 s: pastilla de Instagram.
 **Regla (Unai): las capturas de tweets nunca tapan la cara.**
+
+v2: dos zooms de corte seco (nada más de cámara): 10,0–12,5 s en "Pero la realidad va mucho más allá de Bitcoin" (×1,22 → 1,26) y
+desde 46,8 s en el speech final (×1,2 → 1,3 lento hasta el final), centrados en la cara.

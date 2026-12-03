@@ -28,5 +28,15 @@
   "sonido": "click",
   "segundo": 53.2,
   "volumen": 0.15
+ },
+ {
+  "sonido": "swish",
+  "segundo": 10.0,
+  "volumen": 0.05
+ },
+ {
+  "sonido": "swish",
+  "segundo": 46.8,
+  "volumen": 0.05
  }
 ]
