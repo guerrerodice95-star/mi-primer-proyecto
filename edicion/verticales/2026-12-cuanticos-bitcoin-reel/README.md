@@ -11,3 +11,6 @@ Vídeo natural: **sin movimientos de cámara y sin tocar el color** (sin filtro;
 
 v2: dos zooms de corte seco (nada más de cámara): 10,0–12,5 s en "Pero la realidad va mucho más allá de Bitcoin" (×1,22 → 1,26) y
 desde 46,8 s en el speech final (×1,2 → 1,3 lento hasta el final), centrados en la cara.
+
+v3: los zooms entran en el silencio de antes de la frase (medido con la energía del audio), no con el tiempo de la transcripción:
+9,9 s y **46,3 s** (el último speech arranca a 46,66 s, así que ya empieza ampliado).
