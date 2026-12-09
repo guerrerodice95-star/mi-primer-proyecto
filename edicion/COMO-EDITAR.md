@@ -70,3 +70,10 @@ Al pasar por el navegador, un bruto sin etiquetas de color (lo normal en los de 
 renderizar **solo los gráficos** con fondo transparente (`hyperframes render --format mov`, ProRes 4444 con alfa; sin `<video>` y con
 `background: transparent` en `html, body`) y ponerlos encima del bruto con ffmpeg (`overlay`, misma resolución y fps del bruto). Ejemplo y comando
 en `verticales/2026-11-titulares-miedo-trozo/README.md`.
+
+## Textos que aparecen donde no toca en el render
+
+El render va en paralelo y cada trozo salta a su segundo. Si un mismo elemento tiene dos animaciones sobre la misma propiedad
+(p. ej. `fromTo` de opacidad para entrar y `to` de opacidad para salir), al saltar hacia atrás puede quedarse visible fuera de su momento.
+Solución: **una animación por elemento y propiedad** (entrada en el elemento, salida en su contenedor). Comprobar siempre el primer segundo
+del vídeo renderizado, no solo las capturas de `snapshot`.
