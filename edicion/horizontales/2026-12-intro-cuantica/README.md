@@ -16,3 +16,7 @@ salta a su tiempo; cuando la entrada y la salida de una palabra clave animaban l
 se quedaba visible. Ahora la entrada va en un elemento y la salida en su contenedor (una animación por elemento).
 
 v3: **sin zooms** (Unai: "los saltos de zoom van a trompicones, no me cambies zooms"). Encuadre fijo a 1,06; solo queda el desplazamiento lateral para los titulares.
+
+v4: color de piel idéntico al bruto. El bruto no lleva etiqueta de color (los reproductores lo leen como BT.601); `cam.mp4` se etiquetaba
+bt709 y el navegador lo aclaraba un poco. Ahora `cam.mp4` se codifica con `-color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m`
+(comprobado: cara RGB 98/64/55 en el bruto frente a 97/62/54 en el render).

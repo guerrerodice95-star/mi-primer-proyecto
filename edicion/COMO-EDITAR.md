@@ -77,3 +77,10 @@ El render va en paralelo y cada trozo salta a su segundo. Si un mismo elemento t
 (p. ej. `fromTo` de opacidad para entrar y `to` de opacidad para salir), al saltar hacia atrás puede quedarse visible fuera de su momento.
 Solución: **una animación por elemento y propiedad** (entrada en el elemento, salida en su contenedor). Comprobar siempre el primer segundo
 del vídeo renderizado, no solo las capturas de `snapshot`.
+
+## No cambiar el color de la persona
+
+Sin filtros CSS en el vídeo de cámara. Los brutos de Unai no llevan etiqueta de color y los reproductores los leen como BT.601:
+al pasarlos a clip para HyperFrames, etiquetarlos igual (`-color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m`)
+y renderizar con `--video-frame-format png`. Si se etiquetan bt709, el navegador los aclara un poco. Comprobar comparando la cara del bruto
+y del render en el mismo encuadre.
