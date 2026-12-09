@@ -1,7 +1,10 @@
       const mk = (html, cls, style, par) => { const d = document.createElement("div"); if (cls) d.className = cls; if (style) d.style.cssText = style; d.innerHTML = html || ""; (par || $("#fx")).appendChild(d); return d; };
       const pop = (e, t, from) => tl.fromTo(e, Object.assign({ opacity: 0, scale: 0.6, y: 24 }, from || {}), { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.4, ease: "back.out(1.9)" }, t);
       const fade = (e, t, d = 0.25) => tl.to(e, { opacity: 0, duration: d }, t);
-      const kw = (html, t0, t1) => { const k = mk(html, "kw", ""); tl.fromTo(k, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t0); if (t1) fade(k, t1, 0.2); return k; };
+      // keyword = outer wrapper (fade out) + inner (fade in): one tween per element, so frames render the same in any seek order
+      const kw = (html, t0, t1) => { const o = mk("", "", "position:absolute;inset:0;"); const k = mk(html, "kw", "", o);
+        tl.fromTo(k, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: true }, t0);
+        if (t1) tl.fromTo(o, { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, t1); return k; };
       FACE.forEach((f, i) => { const v = Math.max(-50, Math.min(50, (1280 - f.x) * 0.75));
         if (!i) tl.set("#track", { x: v }, 0); else tl.to("#track", { x: v, duration: f.t - FACE[i - 1].t, ease: "none" }, FACE[i - 1].t); });
 
@@ -19,7 +22,6 @@
 
       // ---------- 0–2.9 ----------
       kw(`<span class="serif">los ordenadores</span><b class="box">CUÁNTICOS ⚛️</b>`, 0.0, 2.3);
-      tl.set(".kw", { opacity: 1 }, 0);
       kw(`<span class="serif">van a acabar con</span><b class="box red">BITCOIN</b>`, 2.36, 2.95);
 
       // ---------- 3.0–8.1: titular tras titular (real headlines, stacked on the left) ----------

@@ -10,3 +10,7 @@
 | 3,0–8,1 | Lateral (titulares a la izq.) | 4 capturas reales de titulares que mandó Unai, apilándose en "titular tras titular… medios" |
 | 9,55–10,4 | Corte seco | "*meternos el* MIEDO 😨" |
 | 10,5–14,08 | Cristal delante | Tarjeta estilo CoinMarketCap del Fear & Greed: de 50 a **4 · Miedo extremo** (dato real 9/12/2026) y "📉 MÍNIMO HISTÓRICO · 2 de 100 · 5 dic 2026" (mínimo de toda la serie de CMC, desde jun-2023; `datos/`) |
+
+v2: arreglado un fallo del render (al principio se veían a la vez textos de otros momentos). Los renders van en paralelo y cada trozo
+salta a su tiempo; cuando la entrada y la salida de una palabra clave animaban la misma propiedad del mismo elemento, al saltar hacia atrás
+se quedaba visible. Ahora la entrada va en un elemento y la salida en su contenedor (una animación por elemento).
