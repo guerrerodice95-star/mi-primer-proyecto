@@ -88,14 +88,9 @@
       // ---------- camera: dry cut / lateral (news) / dry cut / glass (gauge) ----------
       const sideR = (t, s = 1.0) => { tl.to(cam, { x: 470, scale: s, duration: 0.6, ease: "power3.inOut" }, t); tl.to("#fadeL", { opacity: 1, duration: 0.45 }, t + 0.1); };
       const full = (t, s = 1.06) => { tl.to(cam, { x: 0, scale: s, duration: 0.6, ease: "power3.inOut" }, t); tl.to(["#fadeL", "#fadeR"], { opacity: 0, duration: 0.3 }, t + 0.05); };
-      tl.set(cam, { x: 0, scale: 1.06 }, 0);
-      tl.to(cam, { scale: 1.09, duration: 2.3, ease: "none" }, 0.02);
-      tl.set(cam, { scale: 1.17 }, 2.36);                 // dry cut: "con Bitcoin"
-      sideR(3.0, 1.0);
+      tl.set(cam, { x: 0, scale: 1.06 }, 0);      // fixed framing: no zoom jumps (Unai)
+      sideR(3.0, 1.06);
       full(8.15, 1.06);
-      tl.set(cam, { scale: 1.16 }, 9.55);                 // dry cut: "miedo en el cuerpo"
-      tl.set(cam, { scale: 1.06 }, 10.42);
-      tl.to(cam, { scale: 1.1, duration: 3.6, ease: "none" }, 10.44);
 
       // ---------- 0–2.9 ----------
       kw(`<span class="serif">los ordenadores</span><b class="box">CUÁNTICOS ⚛️</b>`, 0.0, 2.3);
