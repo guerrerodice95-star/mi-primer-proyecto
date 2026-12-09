@@ -1,0 +1,87 @@
+[
+ {
+  "sonido": "pop",
+  "segundo": 0.05,
+  "volumen": 0.1
+ },
+ {
+  "sonido": "swish",
+  "segundo": 2.36,
+  "volumen": 0.06
+ },
+ {
+  "sonido": "pop",
+  "segundo": 2.4,
+  "volumen": 0.14
+ },
+ {
+  "sonido": "whoosh",
+  "segundo": 3.0,
+  "volumen": 0.08
+ },
+ {
+  "sonido": "pop",
+  "segundo": 3.7,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "pop",
+  "segundo": 5.1,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "pop",
+  "segundo": 5.62,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "pop",
+  "segundo": 6.34,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "whoosh",
+  "segundo": 8.15,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "swish",
+  "segundo": 9.55,
+  "volumen": 0.06
+ },
+ {
+  "sonido": "pop",
+  "segundo": 9.58,
+  "volumen": 0.14
+ },
+ {
+  "sonido": "pop",
+  "segundo": 10.5,
+  "volumen": 0.14
+ },
+ {
+  "sonido": "tick",
+  "segundo": 10.9,
+  "volumen": 0.06
+ },
+ {
+  "sonido": "tick",
+  "segundo": 11.3,
+  "volumen": 0.06
+ },
+ {
+  "sonido": "tick",
+  "segundo": 11.7,
+  "volumen": 0.06
+ },
+ {
+  "sonido": "glitch",
+  "segundo": 13.06,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "pop",
+  "segundo": 13.08,
+  "volumen": 0.14
+ }
+]
