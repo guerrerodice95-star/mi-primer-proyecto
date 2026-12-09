@@ -68,9 +68,9 @@
       const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " $";
       const hdr = mk(`<div><span style="background:#ea3943">HOY</span></div><div><span style="background:#16c784;color:#04140c">2027</span></div>`, "ov", "", "hdr");
       tl.set(hdr, { opacity: 1 }, 0);
-      // Unai's own targets (his table, 30/11/2026)
-      const R = [["btc", "Bitcoin", "BTC", 59000, 120000, "+103,4 %"], ["sol", "Solana", "SOL", 70, 200, "+185,7 %"], ["nvda", "NVIDIA", "NVDA", 150, 300, "+100 %"],
-                 ["gold", "Oro", "XAU", 3600, 5000, "+38,9 %"], ["hype", "Hyperliquid", "HYPE", 65, 140, "+115,4 %"]];
+      // Unai's own 2027 targets (his table, 30/11/2026)
+      const R = [["btc", "Bitcoin", "BTC", 49000, 120000, ""], ["sol", "Solana", "SOL", 63, 200, ""], ["nvda", "NVIDIA", "NVDA", 133, 300, ""],
+                 ["gold", "Oro", "XAU", 3817, 5000, ""], ["hype", "Hyperliquid", "HYPE", 64, 140, ""]];   // "hoy": BTC 49.000 fixed by Unai; the rest real prices 9/12/2026 (CoinGecko, Yahoo Finance)
       R.forEach(([id, n, s, a, b, p], i) => {
         const r = mk(`<img src="assets/logos/${id}.png"><div class="nm"><b>${n}</b><span>${s}</span></div><div class="now"><span>${fmt(a)}</span></div><div class="tg"><b>${fmt(b)}</b></div>`, "row", `top:${420 + i * 196}px;`);
         const t = 0.3 + i * 1.3, tb = r.querySelector(".tg b");
