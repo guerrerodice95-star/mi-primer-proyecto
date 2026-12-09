@@ -23,7 +23,8 @@ Lo que le gusta a Unai, aprendido de sus correcciones. **Leer antes de editar cu
 - **Gráficos grabados (TradingView):** nunca bandas negras al lado; eje de precios pegado al borde y lo que sobre, del mismo color que el fondo del gráfico.
 - **Velas realistas:** aunque la tendencia sea alcista hay velas rojas (y verdes en las caídas). Si hay referencia, copiar su estructura vela a vela. Gráfico sin marco/tarjeta, flotando sobre el fondo.
 - **Reels explicativos con gráfico:** "moderno pero CLARO". Animaciones a ritmo tranquilo (nada de movimientos muy rápidos), velas verdes = subida y rojas = bajada, círculos y flechas señalando lo que se nombra. Gancho: mostrar el resultado final al principio y luego explicar.
-- **Ritmo:** zooms de **corte seco** (jump cuts) en frases fuertes, no zooms con rebote. Zoom lento continuo entre cortes.
+- **NO hacer zooms de cámara (ni cortes secos de zoom ni acercamientos) salvo que Unai los pida expresamente**: le parecen "a trompicones". Encuadre fijo; para dar ritmo, cristales/textos o el lateral.
+- (Antiguo, ya no) **Ritmo:** zooms de **corte seco** (jump cuts) en frases fuertes, no zooms con rebote. Zoom lento continuo entre cortes.
 - **El zoom de corte entra en la pausa de antes de la frase** (medida con la energía del audio), nunca cuando ya ha empezado a hablar.
 - **No encadenar zooms de corte muy seguidos** (menos de ~2 s entre ellos, y menos aún acercar-alejar-acercar): se ven como "trompicones". Mejor un corte y luego acercamiento suave.
 - **"Segundo ángulo":** se puede simular con un primer plano cerrado (corte seco) en una parte poco importante. No se inventan ángulos con IA.

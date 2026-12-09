@@ -14,3 +14,5 @@
 v2: arreglado un fallo del render (al principio se veían a la vez textos de otros momentos). Los renders van en paralelo y cada trozo
 salta a su tiempo; cuando la entrada y la salida de una palabra clave animaban la misma propiedad del mismo elemento, al saltar hacia atrás
 se quedaba visible. Ahora la entrada va en un elemento y la salida en su contenedor (una animación por elemento).
+
+v3: **sin zooms** (Unai: "los saltos de zoom van a trompicones, no me cambies zooms"). Encuadre fijo a 1,06; solo queda el desplazamiento lateral para los titulares.
