@@ -29,3 +29,6 @@ Cada fila entra cada 1,5 s: primero el precio de hoy (rojo) y luego el de 2027 c
 - **Sin porcentajes** (no le gustan).
 - El precio de 2027 en caja verde **del mismo tamaño** que la caja roja de hoy (40 px), con 12 px de separación.
 - El precio de 2027 **aparece de golpe** (sin contador que crece), con un pop y un destello verde en la fila.
+
+v4 (9/12/2026): precios de **hoy** actualizados; los objetivos 2027 no cambian. BTC 49.000 $ (cifra que fija Unai); el resto reales del
+9/12/2026: SOL 63 $ (62,75, CoinGecko), NVDA 133 $ (133,33, Yahoo), oro 3.817 $ (GC=F 3.816,9, Yahoo), HYPE 64 $ (63,96, CoinGecko).
