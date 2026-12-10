@@ -20,9 +20,10 @@ def nextday(x):
 # legs: (target, days, kind)  kind: 'up','dn','lat'
 # Ruta del oro: subidas, bajadas, roturas de minimos y laterales hasta 8.500
 L=[(4080,10,'t'),(3520,14,'t'),(3640,16,'lat'),(3280,6,'t'),(4050,18,'t'),(3960,14,'lat'),(3620,8,'t'),(3700,12,'lat'),
-   (4700,20,'t'),(4600,14,'lat'),(4350,7,'t'),(5250,16,'t'),(4800,9,'t'),(4950,16,'lat'),(4560,5,'t'),(5900,20,'t'),(5800,14,'lat'),
-   (5450,7,'t'),(6500,14,'t'),(6400,14,'lat'),(5980,6,'t'),(6080,10,'lat'),(7200,16,'t'),(6750,7,'t'),(6880,12,'lat'),(7850,12,'t'),
-   (7750,14,'lat'),(7420,5,'t'),(8500,14,'t')]
+   (4700,20,'t'),(4600,14,'lat'),
+   # v3: forma dibujada por Unai a partir de aqui
+   (3950,16,'t'),(4050,12,'lat'),(5550,35,'t'),(5200,18,'t'),(5880,16,'t'),(5060,12,'t'),(6400,20,'t'),(6450,10,'lat'),
+   (6850,20,'t'),(6070,12,'t'),(6650,10,'t'),(6600,22,'lat'),(6500,5,'t'),(6620,12,'lat'),(7300,16,'t'),(7150,5,'t'),(8500,16,'t')]
 VBASE=float(np.median([h['v'] for h in H if h['v']]))
 F=[]; stops=[]; bday=None; lastdir=None
 p=H[-1]['c']; day=last
@@ -31,7 +32,7 @@ for li,(tg,n,kind) in enumerate(L):
     p0=p
     floor,ceil=0,1e9
     if kind=='lat':
-        lo,hi=sorted([p0,tg]); mid=(p0+tg)/2; amp=max(abs(p0-tg)/2, mid*0.038)
+        lo,hi=sorted([p0,tg]); mid=(p0+tg)/2; amp=max(abs(p0-tg)/2, mid*0.03)
         if lastdir=='dn': floor=p0*1.002
         else: ceil=p0*0.998
         ph=rng.uniform(0,6.28)
