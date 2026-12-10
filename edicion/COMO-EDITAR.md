@@ -84,3 +84,11 @@ Sin filtros CSS en el vídeo de cámara. Los brutos de Unai no llevan etiqueta d
 al pasarlos a clip para HyperFrames, etiquetarlos igual (`-color_primaries smpte170m -color_trc smpte170m -colorspace smpte170m`)
 y renderizar con `--video-frame-format png`. Si se etiquetan bt709, el navegador los aclara un poco. Comprobar comparando la cara del bruto
 y del render en el mismo encuadre.
+Si el bruto SÍ viene etiquetado bt709 (p. ej. el del café), convertirlo pasando por RGB antes de etiquetarlo BT.601:
+`scale=1080:600:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt709,format=gbrp,scale=flags=accurate_rnd+full_chroma_int:out_color_matrix=bt601:out_range=tv,format=yuv420p`
+(con la conversión directa yuv→yuv la cara salía ~2 niveles más oscura).
+
+## Gráficas "de app" (réplica de grabación de pantalla)
+`verticales/2026-12-cafe-nvda-app-reel/grafica/` recrea la pantalla de la app de velas (cabecera, precio, 24h, velas, volumen) para
+cualquier activo y ruta de precios, con el mismo ritmo que la grabación original (avanza vela a vela y se congela ~0,73 s en cada
+precio clave; al final se aleja la gráfica entera). Se dibuja en canvas y se graba fotograma a fotograma con Playwright; ver su README.
