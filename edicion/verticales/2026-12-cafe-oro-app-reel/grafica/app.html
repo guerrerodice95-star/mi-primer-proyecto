@@ -1,0 +1,199 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#fff}canvas{display:block}</style></head>
+<body><canvas id="c" width="1768" height="3840"></canvas>
+<script>
+const W = 1768, HH = 3840;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const GREEN = '#16a238', RED = '#f24c54', TXT = '#181818', GRAY = '#747478', AX = '#888888', ANN = '#686868', GRID = '#eeeeee';
+const F = (w, s) => `${w} ${s}px Inter`;
+let D, ALL, NH, BIDX;
+const fmt2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function fmtVol(v) { return v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : (v / 1e3).toFixed(2) + 'K'; }
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function text(t, x, y, font, color, align = 'left', base = 'alphabetic') { g.font = font; g.fillStyle = color; g.textAlign = align; g.textBaseline = base; g.fillText(t, x, y); }
+
+window.init = (data) => {
+  D = data; NH = D.H.length; ALL = D.H.concat(D.F); BIDX = D.b;
+};
+
+// candle i at progress f (0..1] for the forming candle
+function candleAt(i, f) {
+  const c = ALL[i];
+  if (f >= 1 || !c.path) return c;
+  const n = c.path.length - 1, k = Math.max(1, Math.ceil(f * n));
+  const p = c.path.slice(0, k + 1);
+  const cl = p[p.length - 1];
+  let h = Math.max(...p), l = Math.min(...p);
+  // the real wicks appear gradually
+  h = h + (c.h - Math.max(...c.path)) * f; l = l + (c.l - Math.min(...c.path)) * f;
+  return { d: c.d, o: c.o, h, l, c: cl, v: c.v * f };
+}
+
+// state: {T, s (candle spacing px), clock, buy}
+window.draw = (st) => {
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, HH);
+  const k = Math.min(ALL.length - 1, Math.ceil(st.T) - 1);      // index of the last (forming) candle
+  const f = st.T - k;                                              // progress of it
+  const last = candleAt(k, f);
+  const prev = ALL[k - 1];
+  const s = st.s, XR = 1458;                                      // centre of the last candle
+  const xOf = (i) => XR - (k - i) * s;
+  const i0 = Math.max(0, Math.floor(k - (XR + s) / s)), vis = [];
+  for (let i = i0; i <= k; i++) { const x = xOf(i); if (x > -s && x < W + s) vis.push(i); }
+  const C = (i) => (i === k ? last : ALL[i]);
+  let pmax = -1e9, pmin = 1e9, imax = k, imin = k, vmax = 1;
+  vis.forEach((i) => { const c = C(i); if (c.h > pmax) { pmax = c.h; imax = i; } if (c.l < pmin) { pmin = c.l; imin = i; } vmax = Math.max(vmax, c.v); });
+  const YT = 1056, YB = 2392;
+  const yOf = (p) => YT + (pmax - p) / (pmax - pmin) * (YB - YT);
+  const pOf = (y) => pmax - (y - YT) / (YB - YT) * (pmax - pmin);
+
+  // ---------- status bar ----------
+  text(st.clock, 241, 160, F(600, 74), '#000');
+  // signal
+  const sb = [[1253, 26], [1276, 34], [1299, 44], [1322, 56]];
+  sb.forEach(([x, h], j) => { g.fillStyle = j < 3 ? '#000' : '#b9b9b9'; rr(x, 150 - h, 18, h, 6); g.fill(); });
+  // wifi
+  g.save(); g.translate(1410, 156); g.fillStyle = '#000';
+  [[58, 44], [40, 30], [22, 16]].forEach(([r]) => {});
+  g.lineCap = 'butt';
+  for (const [r, w] of [[46, 11], [29, 11]]) { g.beginPath(); g.arc(0, 0, r, -Math.PI * 0.77, -Math.PI * 0.23); g.lineWidth = w; g.strokeStyle = '#000'; g.stroke(); }
+  g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 14, -Math.PI * 0.77, -Math.PI * 0.23); g.closePath(); g.fill();
+  g.restore();
+  // battery
+  rr(1478, 104, 118, 56, 16); g.fillStyle = '#c4c4c6'; g.fill();
+  g.save(); rr(1478, 104, 118, 56, 16); g.clip(); g.fillStyle = '#34c759'; g.fillRect(1478, 104, 96, 56); g.restore();
+  rr(1599, 120, 8, 24, 4); g.fillStyle = '#c4c4c6'; g.fill();
+  text('81', 1488, 152, F(800, 46), '#fff');
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(1561, 110); g.lineTo(1543, 136); g.lineTo(1554, 136); g.lineTo(1549, 156); g.lineTo(1569, 127); g.lineTo(1557, 127); g.closePath(); g.fill();
+
+  // ---------- header ----------
+  g.strokeStyle = '#111'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(143, 361); g.lineTo(84, 361); g.moveTo(110, 334); g.lineTo(83, 361); g.lineTo(110, 388); g.stroke();
+  // gold badge
+  { const gg = g.createLinearGradient(192, 305, 304, 417); gg.addColorStop(0, '#f7cf55'); gg.addColorStop(1, '#d99a1e');
+    g.beginPath(); g.arc(248, 361, 56, 0, Math.PI * 2); g.fillStyle = gg; g.fill();
+    g.fillStyle = '#fff';
+    const bar = (x, y) => { g.beginPath(); g.moveTo(x - 17, y + 13); g.lineTo(x + 17, y + 13); g.lineTo(x + 11, y - 3); g.lineTo(x - 11, y - 3); g.closePath(); g.fill(); };
+    bar(229, 374); bar(267, 374); bar(248, 352); }
+  text('XAU/USD', 342, 385, F(700, 69), '#111');
+  g.font = F(700, 69); const tw = g.measureText('XAU/USD').width;
+  g.fillStyle = '#6b6b6b'; g.beginPath(); g.moveTo(342 + tw + 38, 348); g.lineTo(342 + tw + 54, 361); g.lineTo(342 + tw + 38, 374); g.closePath(); g.fill();
+  // star
+  g.save(); g.translate(1502, 362); g.fillStyle = '#fc4000'; g.beginPath();
+  for (let j = 0; j < 10; j++) { const r = j % 2 ? 19 : 45, a = -Math.PI / 2 + j * Math.PI / 5; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+  g.closePath(); g.lineJoin = 'round'; g.fill(); g.restore();
+  // share
+  g.save(); g.translate(1678, 362); g.strokeStyle = '#111'; g.lineWidth = 7; g.lineJoin = 'round'; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-38, 30); g.quadraticCurveTo(-30, -14, 10, -12); g.lineTo(10, -32); g.lineTo(40, -4); g.lineTo(10, 24); g.lineTo(10, 6); g.quadraticCurveTo(-18, 2, -38, 30); g.stroke(); g.restore();
+
+  // ---------- price block ----------
+  const ch = last.c - prev.c, pct = ch / prev.c * 100, up = ch >= 0, col = up ? GREEN : RED;
+  text(fmt2(last.c), 66, 625, F(700, 135), col);
+  g.font = F(400, 55); const t1 = `${up ? '▲' : '▼'} ${fmt2(Math.abs(ch))} (${Math.abs(pct).toFixed(2)}%)`;
+  text(t1, 70, 723, F(400, 55), col); const w1 = g.measureText(t1).width;
+  text('24H', 70 + w1 + 14, 723, F(400, 55), GRAY);
+  const hi24 = Math.max(last.h, prev.c * 0 + last.h), lo24 = last.l;
+  const vol24 = prev.v * (1 - f) + ALL[k].v * f;
+  text('24h High', 1078, 531, F(400, 47), GRAY); text(fmt2(hi24), 1078, 593, F(400, 48), TXT);
+  text('24h Low', 1078, 678, F(400, 47), GRAY); text(fmt2(lo24), 1078, 739, F(400, 48), TXT);
+  text('24h Volume', 1406, 531, F(400, 47), GRAY); text(fmtVol(vol24), 1406, 593, F(400, 48), TXT);
+  text('24h Turnover', 1406, 678, F(400, 47), GRAY); text('$' + fmtVol(vol24 * last.c * 100), 1406, 739, F(400, 48), TXT);
+
+  // ---------- timeframe tabs ----------
+  [['15m', 89], ['1h', 303], ['4h', 489], ['1w', 870], ['1M', 1060], ['More', 1231]].forEach(([t, x]) => text(t, x, 852, F(400, 47), AX));
+  text('1D', 680, 852, F(700, 56), '#000');
+  g.strokeStyle = AX; g.lineWidth = 4; g.beginPath(); g.moveTo(1366, 826); g.lineTo(1379, 839); g.lineTo(1392, 826); g.stroke();
+  // gear
+  g.save(); g.translate(1671, 830); g.strokeStyle = '#8a8a8a'; g.lineWidth = 5; g.beginPath();
+  for (let j = 0; j < 8; j++) { const a0 = j * Math.PI / 4 - 0.22, a1 = j * Math.PI / 4 + 0.22; g.arc(0, 0, 26, a0 - Math.PI / 8 + 0.22, a0); g.lineTo(Math.cos(a0) * 30, Math.sin(a0) * 30); g.lineTo(Math.cos(a1) * 30, Math.sin(a1) * 30); }
+  g.closePath(); g.stroke(); g.beginPath(); g.arc(0, 0, 9, 0, 7); g.stroke(); g.restore();
+  // soft divider under tabs
+  const gr = g.createLinearGradient(0, 892, 0, 908); gr.addColorStop(0, '#f6f6f6'); gr.addColorStop(1, '#ffffff'); g.fillStyle = gr; g.fillRect(0, 892, W, 16);
+
+  // ---------- grid ----------
+  g.fillStyle = GRID;
+  const GL = [1055, 1394, 1733, 2072, 2410];
+  GL.forEach((y) => g.fillRect(0, y - 1, W, 2));
+  // month / half-month vertical lines + date labels
+  const monthPx = 21 * s;
+  const step = monthPx >= 520 ? 'half' : monthPx >= 240 ? 'm' : monthPx >= 110 ? 'm2' : 'q';
+  const marks = [];
+  for (let j = 1; j <= k; j++) {
+    const a = ALL[j - 1].d, b = ALL[j].d; const ma = +a.slice(5, 7), mb = +b.slice(5, 7);
+    const newMonth = ma !== mb, half = +a.slice(8) < 15 && +b.slice(8) >= 15;
+    let ok = false;
+    if (step === 'half') ok = newMonth || half; else if (step === 'm') ok = newMonth; else if (step === 'm2') ok = newMonth && mb % 2 === 1; else ok = newMonth && (mb - 1) % 3 === 0;
+    if (ok) marks.push([j, step === 'q' || step === 'm2' ? b.slice(0, 7) : b.slice(5)]);
+  }
+  marks.forEach(([j, lab]) => { const x = Math.round(xOf(j)); if (x < -10 || x > W) return; g.fillStyle = GRID; g.fillRect(x - 1, 908, 2, 2036); text(lab, x, 2989, F(400, 42), AX, 'center'); });
+
+  // ---------- candles ----------
+  const bw = Math.max(1, Math.round(s * 0.68)), ww = s > 5 ? 2 : 1.4;
+  vis.forEach((i) => {
+    const c = C(i), x = xOf(i), upc = c.c >= c.o; g.fillStyle = upc ? GREEN : RED;
+    const yh = yOf(c.h), yl = yOf(c.l), yo = yOf(c.o), yc = yOf(c.c);
+    if (i === BIDX && s > 5) { g.save(); g.shadowColor = 'rgba(214,220,60,0.75)'; g.shadowBlur = 14; }
+    g.fillRect(x - ww / 2, yh, ww, Math.max(1, yl - yh));
+    if (s > 4) { const t = Math.min(yo, yc), hgt = Math.max(2, Math.abs(yo - yc)); g.fillRect(x - bw / 2, t, bw, hgt); }
+    if (i === BIDX && s > 5) g.restore();
+    // volume
+    const vh = Math.max(2, c.v / vmax * 244);
+    g.fillRect(x - bw / 2, 2930 - vh, Math.max(bw, 1), vh);
+  });
+
+  // ---------- axis labels ----------
+  GL.forEach((y) => text(fmt2(pOf(y)), 1733, y - 9, F(400, 43), AX, 'right'));
+
+  // ---------- max / min annotations ----------
+  function ann(i, p, isMax) {
+    const x = xOf(i), y = yOf(p), right = x < W / 2;
+    g.fillStyle = ANN; g.fillRect(right ? x + 2 : x - 56, y - 1, 54, 2);
+    text(fmt2(p), right ? x + 62 : x - 62, y, F(400, 47), ANN, right ? 'left' : 'right', 'middle');
+  }
+  if (imax !== k) ann(imax, pmax, true);
+  ann(imin, pmin, false);
+
+  // ---------- B marker ----------
+  if (BIDX >= vis[0] && BIDX <= k) {
+    const x = xOf(BIDX), y = yOf(ALL[BIDX].l);
+    g.fillStyle = GREEN; g.beginPath(); g.moveTo(x, y + 4); g.lineTo(x - 15, y + 26); g.lineTo(x + 15, y + 26); g.closePath(); g.fill();
+    rr(x - 45, y + 22, 90, 76, 12); g.fill();
+    text('B', x, y + 62, F(800, 58), '#fff', 'center', 'middle');
+  }
+
+  // ---------- current price box ----------
+  {
+    const y = Math.max(1080, Math.min(2370, yOf(last.c)));
+    g.font = F(400, 46); const t = fmt2(last.c), w = g.measureText(t).width + 62, x0 = 1738 - w;
+    g.strokeStyle = '#9a9a9a'; g.lineWidth = 2; g.setLineDash([9, 9]); g.beginPath(); g.moveTo(xOf(k) + bw / 2 + 8, y); g.lineTo(x0, y); g.stroke(); g.setLineDash([]);
+    rr(x0, y - 36, w, 72, 16); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3.5; g.strokeStyle = '#1a1a1a'; g.stroke();
+    text(t, x0 + w / 2, y + 2, F(400, 46), TXT, 'center', 'middle');
+  }
+
+  // expand icon
+  rr(45, 2449, 104, 104, 22); g.strokeStyle = '#e6e6e6'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = '#8a8a8a'; g.strokeStyle = '#8a8a8a'; g.lineWidth = 6; g.lineCap = 'butt';
+  g.beginPath(); g.moveTo(84, 2514); g.lineTo(110, 2488); g.stroke();
+  g.beginPath(); g.moveTo(120, 2478); g.lineTo(96, 2480); g.lineTo(118, 2502); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(74, 2524); g.lineTo(98, 2522); g.lineTo(76, 2500); g.closePath(); g.fill();
+
+  // VOL label
+  text('VOL: ' + fmtVol(last.v), 66, 2658, F(400, 45), '#555');
+
+  // ---------- bottom panel ----------
+  g.fillStyle = '#f0f0f0'; g.fillRect(0, 3014, W, 3);
+  [['MA', 73], ['EMA', 277], ['BOLL', 489], ['MACD', 923], ['KDJ', 1171], ['RSI', 1401], ['WR', 1614]].forEach(([t, x]) => text(t, x, 3100, F(400, 50), AX));
+  text('VOL', 724, 3100, F(700, 50), '#000'); g.fillStyle = '#dcdcdc'; g.fillRect(661, 3060, 3, 42);
+  g.fillStyle = '#efefef'; g.fillRect(0, 3150, W, 3);
+  text('Order Book', 67, 3258, F(500, 66), '#777'); text('Trades', 538, 3258, F(500, 66), '#111');
+  g.fillStyle = '#111'; g.fillRect(538, 3314, 208, 11); g.fillStyle = '#efefef'; g.fillRect(0, 3326, W, 3);
+  const buy = st.buy, sell = 100 - buy;
+  text(buy.toFixed(2) + '%', 65, 3434, F(400, 50), GREEN); text(sell.toFixed(2) + '%', 1701, 3434, F(400, 50), RED, 'right');
+  const bx0 = 292, bx1 = 1474, bxm = bx0 + (bx1 - bx0) * buy / 100;
+  rr(bx0, 3407, bxm - bx0 - 3, 17, 8.5); g.fillStyle = GREEN; g.fill(); rr(bxm + 3, 3407, bx1 - bxm - 3, 17, 8.5); g.fillStyle = RED; g.fill();
+  text('Buy', 68, 3504, F(400, 42), '#777'); text('Sell', 904, 3504, F(400, 42), '#777');
+  rr(62, 3520, 809, 182, 91); g.fillStyle = '#0db02b'; g.fill(); text('Long XAU', 466, 3612, F(700, 66), '#fff', 'center', 'middle');
+  rr(898, 3520, 806, 182, 91); g.fillStyle = '#f84c50'; g.fill(); text('Short XAU', 1301, 3612, F(700, 66), '#fff', 'center', 'middle');
+};
+</script></body></html>
