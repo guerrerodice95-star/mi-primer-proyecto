@@ -123,7 +123,7 @@ h1 .b { display:block; font-size:146px; color:var(--or); margin-top:10px; }
   const [ls, lp] = D[D.length - 1];
   el('circle', { cx: x(ls), cy: y(lp), r: 22, fill: 'rgba(94,224,160,0.22)' });
   el('circle', { cx: x(ls), cy: y(lp), r: 11, fill: '#5ee0a0', stroke: '#14100d', 'stroke-width': 4 });
-  el('text', { x: x(ls) - 32, y: y(lp) + 8, 'text-anchor': 'end', 'paint-order': 'stroke', stroke: '#14100d', 'stroke-width': 6, fill: '#5ee0a0', 'font-size': 22, 'font-weight': 900, 'font-family': 'Inter' }, 'HOY');
+  el('text', { x: x(ls) + 26, y: y(lp) + 8, 'text-anchor': 'start', 'paint-order': 'stroke', stroke: '#14100d', 'stroke-width': 6, fill: '#5ee0a0', 'font-size': 22, 'font-weight': 900, 'font-family': 'Inter' }, 'HOY');
   // legend
   const LG = [['#5ee0a0', 'Compra'], ['#f2706a', 'Venta']];
   LG.forEach(([c, l], i) => { const lx = 560 + i * 140; el('circle', { cx: lx, cy: Y1 - 30, r: 9, fill: c }); el('text', { x: lx + 18, y: Y1 - 23, fill: '#e8dfd6', 'font-size': 20, 'font-weight': 800, 'font-family': 'Inter' }, l); });
