@@ -9,8 +9,8 @@ Lo que le gusta a Unai, aprendido de sus correcciones. **Leer antes de editar cu
 - **Tipografías** (en `marca/fonts/`): Inter 800/900 para lo fuerte; Instrument Serif *cursiva* para dar contraste ("*si te interesa…* **SÍGUEME**").
 - **Tono:** Bitcoin explicado fácil, cercano, sin humo ("sin pelotazos ni Lamborghinis alquilados").
 
-- **Color de cámara:** el de los reels, `contrast(1.08) saturate(1.05) brightness(1.06)`. Se probó un ajuste con menos
-  naranja (`saturate(0.9) hue-rotate(6deg) brightness(1.17)`, horizontal de las 3 preguntas) y **no le gustó**: no usarlo.
+- **Color de cámara: sin filtros, el color de piel tal cual** ("tampoco toques el color de piel"). Antes se usaba
+  `contrast(1.08) saturate(1.05) brightness(1.06)` y se probó otro ajuste con menos naranja: ya no. Ver "No cambiar el color de la persona" en `COMO-EDITAR.md`.
 - **Vídeos "naturales" (los de fotos, con luz de exterior): no tocar su color.** Si solo hay que poner gráficos encima, montarlos sobre el bruto
   original sin filtro (ver `COMO-EDITAR.md`, "Gráficos encima sin tocar la imagen"). Ejemplo: `verticales/2026-11-titulares-miedo-trozo/`.
 
@@ -19,6 +19,7 @@ Lo que le gusta a Unai, aprendido de sus correcciones. **Leer antes de editar cu
 - **Estilo "yapping" orgánico.** La base es Unai hablando a cámara a pantalla completa. Pocos gráficos.
 - **Gráficos solo si aportan información real** (una cifra, quién es, un concepto visual). Ejemplos que le gustaron: gráfico de velas al inicio, rótulo "UNAI · En Bitcoin desde 2018", red de personas + contador "+50.000", tarjeta final de seguir.
 - **No le gustaron:** nubes de palabras, maquetas de perfil, cronómetros, tachados animados. Demasiado "motion".
+- **"Sin mucha parafernalia"** = cara + gráfico + subtítulos y, como mucho, un contador o dato pequeño; nada más. Ejemplo: `verticales/2026-12-matan-bitcoin-6-veces-reel/`.
 - **Pantalla partida (persona arriba, gráfico/vídeo abajo): siempre un poco de aire** (franja del color del fondo, ~60–70 px) encima del título o la cabecera del gráfico, que no quede pegado al corte.
 - **Gráficos grabados (TradingView):** nunca bandas negras al lado; eje de precios pegado al borde y lo que sobre, del mismo color que el fondo del gráfico.
 - **Velas realistas:** aunque la tendencia sea alcista hay velas rojas (y verdes en las caídas). Si hay referencia, copiar su estructura vela a vela. Gráfico sin marco/tarjeta, flotando sobre el fondo.
