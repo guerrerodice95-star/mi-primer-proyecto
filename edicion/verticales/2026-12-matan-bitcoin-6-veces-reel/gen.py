@@ -41,6 +41,6 @@ for gi, g in enumerate(groups):
     G.append({"e": round(e, 2), "w": [[x["w"], round(x["s"], 2), STY.get(key(x["w"]), "")] for x in g]})
 # seguimiento de cara: x del centro de la cara en el lienzo de 1508 px -> desplazamiento de la ventana de 1080
 F = [{"t": round(p["t"], 2), "x": round(p["x"], 1)} for p in face]
-html = open(f"{D}/plantilla.html").read().replace("__G__", json.dumps(G, ensure_ascii=False)).replace("__F__", json.dumps(F)).replace("__DUR__", str(DUR))
+html = open(f"{D}/plantilla.tpl").read().replace("__G__", json.dumps(G, ensure_ascii=False)).replace("__F__", json.dumps(F)).replace("__DUR__", str(DUR))
 open(f"{D}/index.html", "w").write(html)
 print(len(G), "grupos")

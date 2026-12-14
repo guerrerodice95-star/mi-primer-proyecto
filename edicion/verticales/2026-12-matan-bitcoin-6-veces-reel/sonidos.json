@@ -1,6 +1,36 @@
 [
  {
   "sonido": "pop",
+  "segundo": 11.06,
+  "volumen": 0.16
+ },
+ {
+  "sonido": "pop",
+  "segundo": 29.8,
+  "volumen": 0.16
+ },
+ {
+  "sonido": "pop",
+  "segundo": 41.32,
+  "volumen": 0.16
+ },
+ {
+  "sonido": "pop",
+  "segundo": 51.58,
+  "volumen": 0.16
+ },
+ {
+  "sonido": "pop",
+  "segundo": 69.3,
+  "volumen": 0.16
+ },
+ {
+  "sonido": "pop",
+  "segundo": 87.64,
+  "volumen": 0.16
+ },
+ {
+  "sonido": "pop",
   "segundo": 111.33,
   "volumen": 0.12
  },

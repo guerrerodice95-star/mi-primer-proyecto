@@ -78,6 +78,12 @@ El render va en paralelo y cada trozo salta a su segundo. Si un mismo elemento t
 Solución: **una animación por elemento y propiedad** (entrada en el elemento, salida en su contenedor). Comprobar siempre el primer segundo
 del vídeo renderizado, no solo las capturas de `snapshot`.
 
+## Vídeo que entra a mitad: negro en su primer fotograma
+
+Un `<video>` que empieza a mitad de la composición puede salir vacío en su primer fotograma (se ve lo de debajo; si debajo hay negro,
+un fogonazo negro). Arrancarlo 2 fotogramas antes con el primer fotograma repetido (`tpad=start_mode=clone:start_duration=0.0667`)
+y comprobar el brillo del render fotograma a fotograma en ese corte.
+
 ## No cambiar el color de la persona
 
 Sin filtros CSS en el vídeo de cámara. Los brutos de Unai no llevan etiqueta de color y los reproductores los leen como BT.601:
