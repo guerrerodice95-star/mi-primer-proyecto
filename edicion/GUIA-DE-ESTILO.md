@@ -20,6 +20,7 @@ Lo que le gusta a Unai, aprendido de sus correcciones. **Leer antes de editar cu
 - **Gráficos solo si aportan información real** (una cifra, quién es, un concepto visual). Ejemplos que le gustaron: gráfico de velas al inicio, rótulo "UNAI · En Bitcoin desde 2018", red de personas + contador "+50.000", tarjeta final de seguir.
 - **No le gustaron:** nubes de palabras, maquetas de perfil, cronómetros, tachados animados. Demasiado "motion".
 - **"Sin mucha parafernalia"** = cara + gráfico + subtítulos y, como mucho, un contador o dato pequeño; nada más. Ejemplo: `verticales/2026-12-matan-bitcoin-6-veces-reel/`.
+- **Subtítulos en una franja (pantalla partida): centrados en vertical en la franja**, no pegados arriba.
 - **Pantalla partida (persona arriba, gráfico/vídeo abajo): siempre un poco de aire** (franja del color del fondo, ~60–70 px) encima del título o la cabecera del gráfico, que no quede pegado al corte.
 - **Gráficos grabados (TradingView):** nunca bandas negras al lado; eje de precios pegado al borde y lo que sobre, del mismo color que el fondo del gráfico.
 - **Velas realistas:** aunque la tendencia sea alcista hay velas rojas (y verdes en las caídas). Si hay referencia, copiar su estructura vela a vela. Gráfico sin marco/tarjeta, flotando sobre el fondo.

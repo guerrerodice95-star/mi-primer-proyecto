@@ -22,15 +22,17 @@
       /* gráfico de TradingView abajo, con aire encima */
       #chart { position: absolute; left: 0; top: 1190px; width: 1080px; height: 520px; }
       /* contador */
-      .cnt { position: absolute; left: 60px; top: 230px; }
-      .cnt .in { display: flex; align-items: center; gap: 14px; padding: 12px 26px 12px 16px; border-radius: 999px; white-space: nowrap;
-        background: rgba(16,13,9,0.82); border: 2px solid rgba(201,165,76,0.6); box-shadow: 0 14px 34px rgba(0,0,0,0.5); }
-      .cnt .sk { font-size: 46px; line-height: 1; }
-      .cnt b { font-size: 40px; font-weight: 900; color: #fff; letter-spacing: 0.01em; }
-      .cnt b em { font-style: normal; color: var(--gold-hi); }
+      /* columna de 6 calaveras */
+      #sks { position: absolute; left: 56px; top: 220px; width: 84px; }
+      .sk { position: relative; width: 84px; height: 84px; margin-bottom: 12px; }
+      .sk svg { position: absolute; inset: 0; width: 84px; height: 84px; overflow: visible; }
+      .sk .ghost { opacity: 1; }
+      .sk .live { filter: drop-shadow(0 0 14px rgba(255,90,90,0.55)) drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
+      .sk .strike { position: absolute; left: 9px; top: 69px; width: 92px; height: 10px; border-radius: 5px; background: #4ee08f;
+        transform: rotate(-43deg) scaleX(0); transform-origin: 0 50%; box-shadow: 0 0 14px rgba(78,224,143,0.8), 0 3px 6px rgba(0,0,0,0.5); }
       /* subtítulos entre la cara y el gráfico */
       #caps { position: absolute; inset: 0; pointer-events: none; }
-      .cw { position: absolute; left: 60px; right: 60px; top: 1030px; }
+      .cw { position: absolute; left: 60px; right: 60px; top: 1000px; height: 190px; display: flex; align-items: center; justify-content: center; }
       .cg { display: flex; flex-wrap: nowrap; justify-content: center; align-items: baseline; gap: 0 18px; text-align: center; }
       .w { position: relative; display: inline-block; font-weight: 800; font-size: 66px; line-height: 1.14; letter-spacing: -0.01em; color: #fff; opacity: 0.38; white-space: nowrap; }
       .w.s { margin: 0 4px; font-family: "Serif", serif; font-style: italic; font-weight: 400; font-size: 84px; color: #f6e6b8; letter-spacing: 0; }
@@ -60,7 +62,7 @@
         <video id="facez" class="clip" data-start="3.267" data-duration="1.8" data-media-start="0.067" data-track-index="1" src="assets/facez.mp4" muted playsinline></video>
       </div>
       <video id="chart" class="clip" data-start="0" data-duration="__DUR__" data-track-index="2" src="assets/chart.mp4" muted playsinline></video>
-      <div id="cnts" class="clip" data-start="0" data-duration="__DUR__" data-track-index="4" style="position:absolute;inset:0;"></div>
+      <div id="sks" class="clip" data-start="0" data-duration="__DUR__" data-track-index="4"></div>
       <div id="caps" class="clip" data-start="0" data-duration="__DUR__" data-track-index="5"></div>
       <div id="pCta" class="clip" data-start="111.33" data-duration="2.75" data-track-index="6">
         <div id="ig">
@@ -85,15 +87,22 @@
         if (i === 0) tl.set("#track", { x: off(f.x) }, 0);
         else tl.to("#track", { x: off(f.x), duration: f.t - F[i - 1].t, ease: "none" }, F[i - 1].t);
       });
-      // ---------- contador de "muertes" ----------
+      // ---------- 6 calaveras: aparece en cada "muerte", se tacha cuando Bitcoin se recupera ----------
+      const SKULL = (fill, stroke) => `<svg viewBox="0 0 64 64"><defs><mask id="m${Math.random().toString(36).slice(2)}"></mask></defs>
+        <path fill="${fill}" stroke="${stroke}" stroke-width="2.5" fill-rule="evenodd" d="M32 4C17 4 7 14.5 7 28c0 8.2 4 14.6 10 17.6V53c0 3.3 2.2 6 5 6h20c2.8 0 5-2.7 5-6v-7.4c6-3 10-9.4 10-17.6C57 14.5 47 4 32 4Z
+        M21.5 23c4.4 0 7.5 3.4 7.5 7.6s-3.1 6.9-7.5 6.9S14 34.8 14 30.6 17.1 23 21.5 23Z M42.5 23c4.4 0 7.5 3.4 7.5 7.6s-3.1 6.9-7.5 6.9S35 34.8 35 30.6 38.1 23 42.5 23Z
+        M32 39.5l-4.2 7.5h8.4Z M25 51.5h2.6V59H25Z M30.7 51.5h2.6V59h-2.6Z M36.4 51.5H39V59h-2.6Z"/></svg>`;
       const DEATHS = [11.06, 29.8, 41.32, 59.94, 75.28, 87.64];
+      const RECOV = [13.44, 33.92, 48.72, 61.78, 80.0, null];   // la 6ª (la de ahora) aún no se ha tachado
       DEATHS.forEach((t, i) => {
-        const end = i + 1 < DEATHS.length ? DEATHS[i + 1] : DUR - 2.75;
-        const w = document.createElement("div"); w.className = "cnt";
-        w.innerHTML = `<div class="in"><span class="sk">☠️</span><b>LO MATAN <em>×${i + 1}</em></b></div>`;
-        $("#cnts").appendChild(w);
-        tl.fromTo(w.querySelector(".in"), { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
-        tl.set(w, { opacity: 0 }, end);
+        const d = document.createElement("div"); d.className = "sk";
+        d.innerHTML = `<div class="ghost">${SKULL("rgba(255,255,255,0.10)", "rgba(255,255,255,0.45)")}</div><div class="lw"><div class="live">${SKULL("#f4ede4", "#f4ede4")}</div></div><div class="strike"></div>`;
+        $("#sks").appendChild(d);
+        tl.fromTo(d.querySelector(".live"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, t);
+        if (RECOV[i] != null) {
+          tl.fromTo(d.querySelector(".strike"), { scaleX: 0, rotate: -43 }, { scaleX: 1, rotate: -43, duration: 0.3, ease: "power2.out" }, RECOV[i]);
+          tl.fromTo(d.querySelector(".lw"), { opacity: 1 }, { opacity: 0.45, duration: 0.3 }, RECOV[i] + 0.15);
+        }
       });
       // ---------- subtítulos ----------
       const G = __G__;
