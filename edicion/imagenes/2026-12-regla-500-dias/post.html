@@ -69,9 +69,9 @@ h1 .b { display:block; font-size:146px; color:var(--or); margin-top:10px; }
   const el = (n, a, txt) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
   const X0 = 150, X1 = 1020, Y0 = 22, Y1 = 392;
   const t = (s) => new Date(s + 'T00:00:00Z').getTime();
-  const tA = t('2011-01-01'), tB = t('2029-01-01');
+  const tA = t('2011-01-01'), tB = t('2030-01-15');
   const x = (s) => X0 + (t(s) - tA) / (tB - tA) * (X1 - X0);
-  const lA = Math.log10(0.2), lB = Math.log10(400000);
+  const lA = Math.log10(0.2), lB = Math.log10(2500000);
   const y = (p) => Y1 - (Math.log10(p) - lA) / (lB - lA) * (Y1 - Y0);
   // cycles: halving, buy, sell, prices
   const C = [['2012-11-28', '2011-07-17', '2014-04-12', 13.96, 423.3], ['2016-07-09', '2015-02-25', '2017-11-21', 238, 8120],
@@ -86,7 +86,7 @@ h1 .b { display:block; font-size:146px; color:var(--or); margin-top:10px; }
   // hold periods (buy -> sell) shaded
   C.forEach(([h, b, s]) => el('rect', { x: x(b), y: Y0, width: x(s) - x(b), height: Y1 - Y0, fill: 'rgba(94,224,160,0.07)' }));
   // current hold period: from buy zone (500 days before est. halving) to the right edge
-  el('rect', { x: x('2026-12-07'), y: Y0, width: X1 - x('2026-12-07'), height: Y1 - Y0, fill: 'rgba(94,224,160,0.07)' });
+  el('rect', { x: x('2026-12-07'), y: Y0, width: x('2029-09-02') - x('2026-12-07'), height: Y1 - Y0, fill: 'rgba(94,224,160,0.07)' });
   // halving lines
   C.map((c) => c[0]).concat(['2028-04-20']).forEach((h, i) => {
     el('line', { x1: x(h), x2: x(h), y1: Y0, y2: Y1, stroke: '#f7a23a', 'stroke-width': 2, 'stroke-dasharray': '6 6', opacity: 0.75 });
@@ -100,16 +100,35 @@ h1 .b { display:block; font-size:146px; color:var(--or); margin-top:10px; }
     el('circle', { cx: x(b), cy: y(pb), r: 11, fill: '#5ee0a0', stroke: '#14100d', 'stroke-width': 4 });
     el('circle', { cx: x(s), cy: y(ps), r: 11, fill: '#f2706a', stroke: '#14100d', 'stroke-width': 4 });
   });
+  // 500-day arrows (buy -> halving in green, halving -> sell in red)
+  const defs = el('defs', {});
+  ['g', 'r'].forEach((k) => { const m = document.createElementNS(NS, 'marker'); m.setAttribute('id', 'a' + k); m.setAttribute('viewBox', '0 0 10 10'); m.setAttribute('refX', 8); m.setAttribute('refY', 5);
+    m.setAttribute('markerWidth', 5); m.setAttribute('markerHeight', 5); m.setAttribute('orient', 'auto-start-reverse');
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M0,0 L10,5 L0,10 z'); p.setAttribute('fill', k === 'g' ? '#5ee0a0' : '#f2706a'); m.appendChild(p); defs.appendChild(m); });
+  const arrow = (xa, xb, yy, col, k, ly, dash) => {
+    el('line', { x1: xa, x2: xb, y1: yy, y2: yy, stroke: col, 'stroke-width': 3.5, 'marker-end': `url(#a${k})`, ...(dash ? { 'stroke-dasharray': '7 6' } : {}) });
+    el('text', { x: (xa + xb) / 2, y: ly, 'text-anchor': 'middle', fill: '#f4ede4', 'font-size': 18, 'font-weight': 800, 'font-family': 'Inter', 'paint-order': 'stroke', stroke: '#14100d', 'stroke-width': 5 }, '500 días');
+  };
+  C.forEach(([h, b, s, pb, ps]) => {
+    const yb = y(pb) + 26, yr = y(ps) - 24;
+    arrow(x(h), x(b) + 6, yb, '#5ee0a0', 'g', yb + 24);
+    arrow(x(h), x(s) - 6, yr, '#f2706a', 'r', yr - 12);
+  });
+  // current cycle: buy now -> halving 2028 -> estimated sell
+  { const [ls0, lp0] = D[D.length - 1], yb = y(lp0) + 40, ye = y(lp0) - 46;
+    arrow(x('2028-04-20'), x(ls0) + 8, yb, '#5ee0a0', 'g', yb + 24);
+    arrow(x('2028-04-20'), x('2029-09-02') - 4, ye, '#f2706a', 'r', ye - 12, true);
+    el('circle', { cx: x('2029-09-02'), cy: ye, r: 10, fill: 'none', stroke: '#f2706a', 'stroke-width': 3, 'stroke-dasharray': '4 3' }); }
   // today
   const [ls, lp] = D[D.length - 1];
   el('circle', { cx: x(ls), cy: y(lp), r: 22, fill: 'rgba(94,224,160,0.22)' });
   el('circle', { cx: x(ls), cy: y(lp), r: 11, fill: '#5ee0a0', stroke: '#14100d', 'stroke-width': 4 });
-  el('text', { x: x(ls) - 2, y: y(lp) + 52, 'text-anchor': 'middle', fill: '#5ee0a0', 'font-size': 22, 'font-weight': 900, 'font-family': 'Inter' }, 'HOY');
+  el('text', { x: x(ls) - 32, y: y(lp) + 8, 'text-anchor': 'end', 'paint-order': 'stroke', stroke: '#14100d', 'stroke-width': 6, fill: '#5ee0a0', 'font-size': 22, 'font-weight': 900, 'font-family': 'Inter' }, 'HOY');
   // legend
   const LG = [['#5ee0a0', 'Compra'], ['#f2706a', 'Venta']];
-  LG.forEach(([c, l], i) => { const lx = X0 + 18 + i * 150; el('circle', { cx: lx, cy: Y0 + 30, r: 9, fill: c }); el('text', { x: lx + 18, y: Y0 + 37, fill: '#e8dfd6', 'font-size': 20, 'font-weight': 800, 'font-family': 'Inter' }, l); });
-  el('rect', { x: X0 + 318, y: Y0 + 20, width: 22, height: 20, rx: 4, fill: 'rgba(94,224,160,0.25)' });
-  el('text', { x: X0 + 350, y: Y0 + 37, fill: '#e8dfd6', 'font-size': 20, 'font-weight': 800, 'font-family': 'Inter' }, 'Tiempo invertido');
+  LG.forEach(([c, l], i) => { const lx = 560 + i * 140; el('circle', { cx: lx, cy: Y1 - 30, r: 9, fill: c }); el('text', { x: lx + 18, y: Y1 - 23, fill: '#e8dfd6', 'font-size': 20, 'font-weight': 800, 'font-family': 'Inter' }, l); });
+  el('rect', { x: 840, y: Y1 - 40, width: 22, height: 20, rx: 4, fill: 'rgba(94,224,160,0.25)' });
+  el('text', { x: 872, y: Y1 - 23, fill: '#e8dfd6', 'font-size': 20, 'font-weight': 800, 'font-family': 'Inter' }, 'Invertido');
   document.body.dataset.ready = '1';
 })();
 </script></body></html>
