@@ -31,3 +31,10 @@ Solo había una captura pequeña (≈220x230 px de la cara, `scared_src.png`):
 2. Recorte BiRefNet; se quita el verde del fondo original (despill y píxeles verdosos **solo en el borde**: si se hace en toda la imagen agujerea los ojos).
 3. Cara a la izquierda (pegada al borde, como en su foto), título a la derecha, S&P 500 real con −30 %. Abajo la silueta se funde (hombros cortados en la captura).
 `miniatura_2027_crash_susto_A.png`. Regenerar: `node shot4.js` (usa `thumb4.html`). Con la foto original en grande quedaría más nítida.
+
+## v5 · cara de susto integrada (pedido: "intégrala bien, la has ladeado mucho")
+- Unai **más hacia dentro** (a 110 px del borde, cabeza entera con aire arriba) y un poco más pequeño; título a 128 px para que no choque.
+- **Integración de color**: la captura venía muy naranja y brillante → saturación ×0,88 y brillo ×0,93, y luz roja del fondo
+  entrando por los bordes de la silueta (35 %). Resplandor 50 % y filo 30 %.
+- Brazo cortado de abajo a la izquierda y hombros: se funden con el fondo (sin cortes rectos).
+`miniatura_2027_crash_susto_v2_A.png` (`scared_person_int.png`). Regenerar: `node shot5.js` (usa `thumb5.html`).
