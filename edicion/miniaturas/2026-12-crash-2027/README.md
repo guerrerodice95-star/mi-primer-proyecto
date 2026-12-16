@@ -23,3 +23,11 @@ Unai prefiere el texto "¿CRASH EN 2027?" y pidió **cara de miedo**. No hay una
 (Drive `15DhYhzOuqMzkUVlye3cA-UqLxP9BOQO7`, segundo 32,2, zona de cámara `crop=1728:1146:0:267`): cejas arriba, ojos abiertos y boca de susto.
 Recorte BiRefNet, mismo toque de moreno + contraste ×1,05, resplandor rojo y filo. Unai a la derecha, título a la izquierda,
 S&P 500 real con flecha a −30 %. `miniatura_2027_susto_A.png`. Regenerar: `node shot3.js` (usa `thumb3.html`).
+
+## v4 · "¿CRASH EN 2027?" con su cara de susto (manos en la cara) — la buena
+Unai mandó su miniatura "BITCOIN HA HECHO SUELO" y pidió **esa cara** (ojos muy abiertos, boca abierta, manos en las mejillas).
+Solo había una captura pequeña (≈220x230 px de la cara, `scared_src.png`):
+1. **Superresolución x4** con Swin2SR "real-world" en ONNX (Hugging Face `Xenova/swin2SR-realworld-sr-x4-64-bsrgan-psnr`, onnxruntime) → `scared_x4.png`.
+2. Recorte BiRefNet; se quita el verde del fondo original (despill y píxeles verdosos **solo en el borde**: si se hace en toda la imagen agujerea los ojos).
+3. Cara a la izquierda (pegada al borde, como en su foto), título a la derecha, S&P 500 real con −30 %. Abajo la silueta se funde (hombros cortados en la captura).
+`miniatura_2027_crash_susto_A.png`. Regenerar: `node shot4.js` (usa `thumb4.html`). Con la foto original en grande quedaría más nítida.

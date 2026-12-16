@@ -95,6 +95,12 @@ si se corta ahí, se pierde el "-te". Buscar el cierre + explosión de la "t" y 
 En `hyperframes render` una `@font-face` con `font-family: "Serif"` sale como letra de palo (sin serifa), aunque en `snapshot` se vea bien.
 Ponerle un nombre propio (`"InstrumentSerif"`) y mirar un fotograma del vídeo renderizado.
 
+## Foto pequeña para una miniatura
+
+Si solo hay una captura pequeña, ampliarla x4 con superresolución antes de recortar: Swin2SR "real-world" en ONNX
+(`https://huggingface.co/Xenova/swin2SR-realworld-sr-x4-64-bsrgan-psnr/resolve/main/onnx/model.onnx`, entrada RGB 0–1, lado múltiplo de 8).
+Ver `miniaturas/2026-12-crash-2027/` v4. (GitHub raw no está permitido en este entorno; Hugging Face sí.)
+
 ## Música sin copyright
 
 Si Unai pide música y no aporta una pista, se compone por código (numpy/scipy) para que no tenga derechos: ver `build.py` de

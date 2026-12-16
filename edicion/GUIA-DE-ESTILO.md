@@ -83,7 +83,7 @@ Lo que le gusta a Unai, aprendido de sus correcciones. **Leer antes de editar cu
 - 1280x720. Cara de Unai recortada de un fotograma expresivo del bruto, texto gigante con contorno (2–3 palabras), moneda/logo grande con brillo,
   gráfico real detrás y flecha. Hacer 2 versiones (A/B). Ver `miniaturas/`.
 - Prefiere **su cara a la izquierda** y el texto a la derecha.
-- Si el tema da miedo (crash, caída), **cara de miedo de verdad** (cejas arriba, ojos abiertos, boca de susto), no seria. Buscarla fotograma a fotograma en sus brutos (1 fps y luego afinar). Ejemplo: `miniaturas/2026-12-crash-2027/` v3.
+- Si el tema da miedo (crash, caída), **cara de miedo de verdad** (cejas arriba, ojos abiertos, boca de susto), no seria. La que le gusta: **ojos muy abiertos, boca abierta y manos en las mejillas** (la de su miniatura "BITCOIN HA HECHO SUELO"). Ejemplo: `miniaturas/2026-12-crash-2027/` v4.
 - **Color de su cara casi natural:** nada de subir brillo/contraste/saturación ("se ve pálido"); como mucho **un poco de moreno**
   y un pelín de contraste (×1,05), como en la v4 de `miniaturas/2026-12-mismo-miedo/`. Para que destaque, un resplandor suave detrás
   y un filo de luz discreto, no fuerte ("que no brille tanto"). Ejemplo: `miniaturas/2026-12-mismo-miedo/` (v3).
