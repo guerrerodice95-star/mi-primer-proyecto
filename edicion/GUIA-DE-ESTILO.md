@@ -71,7 +71,8 @@ Lo que le gusta a Unai, aprendido de sus correcciones. **Leer antes de editar cu
 - **Nada de "pum" (sonido `impact`): le resulta agresivo**, también en los zooms. Para los zooms de corte usar `swish` (suave, con aire) a volumen bajo, o nada.
 - Solo: whoosh muy bajo en cambios de plano, clics donde hay un clic en pantalla, contador y "ding" suave en momentos clave.
 - Volumen final normalizado a -14 LUFS.
-- Sin música por ahora (si la quiere, la aportará él).
+- Música solo si la pide. Si no aporta una pista, **música original sintetizada** (sin copyright), siempre por debajo de la voz.
+- **Intros "épicas" sin cara:** texto blanco sobre negro con degradado desde el centro, frase palabra a palabra y firma (nombre + por qué es conocido). Si pronuncia mal un nombre, se corta su voz y el nombre solo se lee. Ejemplo: `horizontales/2026-12-intro-2027-citas/`.
 
 ## Versiones para Trial Reels
 
