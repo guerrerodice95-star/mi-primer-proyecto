@@ -5,7 +5,9 @@ fondo negro con degradado desde el centro, grano de película y viñeta; cada fr
 mientras la dice, y después la firma en silencio (nombre en mayúsculas espaciadas + por qué es conocido) con un golpe musical suave.
 
 **Su voz al decir cada nombre se corta** (lo pronunciaba mal). Tramos que se quedan (s del bruto, comprobados con Whisper trozo a trozo):
-0,00–4,06 · 6,33–10,88 · 12,68–16,76 · 18,96–24,42 · 26,10–28,13 · 29,58–33,07 · 34,50–37,04.
+0,00–4,06 · 6,33–10,88 · 12,68–16,64 · 18,96–24,42 · 26,10–28,29 · 29,58–33,15 · 34,50–37,25.
+**v2:** antes se cortaba el "-te" final de "veintisiete" (y de "importante"): la "t" lleva un silencio justo antes y se cortaba ahí.
+Ahora el corte va después de la última vocal, medido con energía/espectro (cierre + explosión de la "t" y luego la "e").
 
 | Frase | Firma en pantalla |
 |---|---|

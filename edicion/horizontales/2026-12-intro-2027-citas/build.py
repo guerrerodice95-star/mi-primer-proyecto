@@ -10,7 +10,8 @@ from scipy.signal import butter, sosfilt, fftconvolve
 D = os.path.dirname(os.path.abspath(__file__))
 SR = 48000
 # tramos del bruto que se quedan (la frase); el nombre que dice después se corta
-Q = [(0.00, 4.06), (6.33, 10.88), (12.68, 16.76), (18.96, 24.42), (26.10, 28.13), (29.58, 33.07), (34.50, 37.04)]
+# fin de cada frase medido en la última vocal ("-te" de importante/veintisiete), antes de que empiece el nombre
+Q = [(0.00, 4.06), (6.33, 10.88), (12.68, 16.64), (18.96, 24.42), (26.10, 28.29), (29.58, 33.15), (34.50, 37.25)]
 TXT = [
     ["No", "recuerdo", "un", "momento", "de", "mayor", "incertidumbre", "en", "toda", "mi", "carrera."],
     ["2027", "será", "muy", "complicado.", "Estaré", "en", "corto", "todo", "el", "año."],
@@ -50,7 +51,7 @@ if v.ndim > 1: v = v.mean(1)
 voice = np.zeros(int(DUR * SR))
 for q in L:
     seg = v[int(q["src"] * SR): int((q["src"] + q["dur"]) * SR)].copy()
-    f = int(0.025 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+    f = int(0.015 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
     i0 = int(q["t"] * SR); voice[i0:i0 + len(seg)] += seg
 
 # ---------- música original (todo sintetizado aquí: sin copyright) ----------
