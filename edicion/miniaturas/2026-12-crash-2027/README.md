@@ -38,3 +38,15 @@ Solo había una captura pequeña (≈220x230 px de la cara, `scared_src.png`):
   entrando por los bordes de la silueta (35 %). Resplandor 50 % y filo 30 %.
 - Brazo cortado de abajo a la izquierda y hombros: se funden con el fondo (sin cortes rectos).
 `miniatura_2027_crash_susto_v2_A.png` (`scared_person_int.png`). Regenerar: `node shot5.js` (usa `thumb5.html`).
+
+## v6 · foto más grande (`miniatura_2027_crash_susto_v3_A.png`, `thumb6.html`)
+
+## v7 · versión pulida (`miniatura_2027_crash_pro_A.png`, `thumb7.html`) — la última
+Pedido: "sé que lo puedes hacer mejor". Más en la línea de su miniatura "BITCOIN HA HECHO SUELO":
+- **Velas reales del S&P 500** (semanales, abril 2025 → diciembre 2026, Yahoo `^GSPC`, `spx_ohlc.json`) con brillo neón verde/rojo:
+  se ve la subida hasta el máximo de octubre y la caída actual; después, **velas huecas discontinuas** (proyección, no datos) hasta −30 %.
+- **Flecha amarilla gruesa** con contorno negro bajando junto a la caída hasta la etiqueta "−30 %" (roja, con brillo, girada).
+- Título más grande (168 px): "¿CRASH" blanco y "EN 2027?" con degradado rojo, contorno negro grueso, sombra dura y brillo.
+- Cara de susto grande (790 px de ancho), un poco más nítida (máscara de enfoque) y con grano fino para que no parezca de plástico.
+- Fondo rojo con humo, cuadrícula tenue de gráfico en la zona del gráfico, viñeta y grano general.
+Regenerar: `node shot7.js`.
