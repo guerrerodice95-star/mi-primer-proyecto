@@ -17,3 +17,9 @@ y dedo señalando; copiada como `miedo_person.png` con su resplandor y filo).
   (Excepción a "cara a la izquierda": en esa foto señala hacia su derecha.)
 - `miniatura_2027_miedo_B.png`: Unai a la izquierda **en espejo** (para que señale al gráfico) y "AVISAN 2027" a la derecha.
 Regenerar: `node shot2.js` (usa `thumb2.html`).
+
+## v3 · "¿CRASH EN 2027?" con cara de miedo (la elegida)
+Unai prefiere el texto "¿CRASH EN 2027?" y pidió **cara de miedo**. No hay una foto así guardada; se ha sacado del bruto del reel de las 6 muertes
+(Drive `15DhYhzOuqMzkUVlye3cA-UqLxP9BOQO7`, segundo 32,2, zona de cámara `crop=1728:1146:0:267`): cejas arriba, ojos abiertos y boca de susto.
+Recorte BiRefNet, mismo toque de moreno + contraste ×1,05, resplandor rojo y filo. Unai a la derecha, título a la izquierda,
+S&P 500 real con flecha a −30 %. `miniatura_2027_susto_A.png`. Regenerar: `node shot3.js` (usa `thumb3.html`).
