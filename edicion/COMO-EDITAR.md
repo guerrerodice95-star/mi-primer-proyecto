@@ -84,6 +84,16 @@ Un `<video>` que empieza a mitad de la composición puede salir vacío en su pri
 un fogonazo negro). Arrancarlo 2 fotogramas antes con el primer fotograma repetido (`tpad=start_mode=clone:start_duration=0.0667`)
 y comprobar el brillo del render fotograma a fotograma en ese corte.
 
+## No llamar "Serif" a una fuente
+
+En `hyperframes render` una `@font-face` con `font-family: "Serif"` sale como letra de palo (sin serifa), aunque en `snapshot` se vea bien.
+Ponerle un nombre propio (`"InstrumentSerif"`) y mirar un fotograma del vídeo renderizado.
+
+## Música sin copyright
+
+Si Unai pide música y no aporta una pista, se compone por código (numpy/scipy) para que no tenga derechos: ver `build.py` de
+`horizontales/2026-12-intro-2027-citas/` (cuerdas sintetizadas, dron, latido y golpes suaves sincronizados con lo que sale en pantalla).
+
 ## No cambiar el color de la persona
 
 Sin filtros CSS en el vídeo de cámara. Los brutos de Unai no llevan etiqueta de color y los reproductores los leen como BT.601:

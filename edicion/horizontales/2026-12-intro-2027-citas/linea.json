@@ -1,0 +1,356 @@
+{
+ "dur": 44.66,
+ "L": [
+  {
+   "t": 1.3,
+   "src": 0.0,
+   "dur": 4.06,
+   "name": 5.61,
+   "out": 7.16,
+   "words": [
+    [
+     "No",
+     1.3
+    ],
+    [
+     "recuerdo",
+     1.9
+    ],
+    [
+     "un",
+     2.24
+    ],
+    [
+     "momento",
+     2.42
+    ],
+    [
+     "de",
+     2.72
+    ],
+    [
+     "mayor",
+     3.0
+    ],
+    [
+     "incertidumbre",
+     3.2
+    ],
+    [
+     "en",
+     4.24
+    ],
+    [
+     "toda",
+     4.6
+    ],
+    [
+     "mi",
+     4.76
+    ],
+    [
+     "carrera.",
+     4.94
+    ]
+   ],
+   "who": [
+    "STANLEY DRUCKENMILLER",
+    "Inversor legendario · Duquesne Family Office"
+   ]
+  },
+  {
+   "t": 7.61,
+   "src": 6.33,
+   "dur": 4.55,
+   "name": 12.41,
+   "out": 13.96,
+   "words": [
+    [
+     "2027",
+     7.61
+    ],
+    [
+     "será",
+     8.67
+    ],
+    [
+     "muy",
+     8.99
+    ],
+    [
+     "complicado.",
+     9.63
+    ],
+    [
+     "Estaré",
+     10.49
+    ],
+    [
+     "en",
+     10.71
+    ],
+    [
+     "corto",
+     10.89
+    ],
+    [
+     "todo",
+     11.53
+    ],
+    [
+     "el",
+     11.79
+    ],
+    [
+     "año.",
+     11.97
+    ]
+   ],
+   "who": [
+    "PAUL TUDOR JONES",
+    "Fundador de Tudor Investment"
+   ]
+  },
+  {
+   "t": 14.41,
+   "src": 12.68,
+   "dur": 4.08,
+   "name": 18.74,
+   "out": 20.29,
+   "words": [
+    [
+     "Los",
+     14.41
+    ],
+    [
+     "mercados",
+     14.81
+    ],
+    [
+     "están",
+     15.35
+    ],
+    [
+     "entre",
+     15.57
+    ],
+    [
+     "0",
+     15.93
+    ],
+    [
+     "y",
+     16.23
+    ],
+    [
+     "9",
+     16.37
+    ],
+    [
+     "meses",
+     16.73
+    ],
+    [
+     "de",
+     17.03
+    ],
+    [
+     "un",
+     17.25
+    ],
+    [
+     "techo",
+     17.43
+    ],
+    [
+     "importante.",
+     17.65
+    ]
+   ],
+   "who": [
+    "MICHAEL BURRY",
+    "El inversor de «La gran apuesta»"
+   ]
+  },
+  {
+   "t": 20.74,
+   "src": 18.96,
+   "dur": 5.46,
+   "name": 26.45,
+   "out": 28.0,
+   "words": [
+    [
+     "De",
+     20.74
+    ],
+    [
+     "las",
+     21.0
+    ],
+    [
+     "<i>midterm</i>",
+     21.2
+    ],
+    [
+     "a",
+     21.66
+    ],
+    [
+     "las",
+     21.92
+    ],
+    [
+     "presidenciales",
+     22.22
+    ],
+    [
+     "del",
+     22.84
+    ],
+    [
+     "2028",
+     23.02
+    ],
+    [
+     "se",
+     23.74
+    ],
+    [
+     "abre",
+     23.98
+    ],
+    [
+     "un",
+     24.08
+    ],
+    [
+     "periodo",
+     24.28
+    ],
+    [
+     "particularmente",
+     24.76
+    ],
+    [
+     "arriesgado.",
+     25.66
+    ]
+   ],
+   "who": [
+    "RAY DALIO",
+    "Fundador de Bridgewater Associates"
+   ]
+  },
+  {
+   "t": 28.45,
+   "src": 26.1,
+   "dur": 2.03,
+   "name": 30.73,
+   "out": 32.28,
+   "words": [
+    [
+     "Veo",
+     28.45
+    ],
+    [
+     "recesión",
+     29.01
+    ],
+    [
+     "en",
+     29.47
+    ],
+    [
+     "el",
+     29.65
+    ],
+    [
+     "2027.",
+     29.81
+    ]
+   ],
+   "who": [
+    "LEON COOPERMAN",
+    "Fundador de Omega Advisors"
+   ]
+  },
+  {
+   "t": 32.73,
+   "src": 29.58,
+   "dur": 3.49,
+   "name": 36.47,
+   "out": 38.02,
+   "words": [
+    [
+     "El",
+     32.73
+    ],
+    [
+     "S&amp;P&nbsp;500",
+     33.11
+    ],
+    [
+     "caerá",
+     33.79
+    ],
+    [
+     "un",
+     34.19
+    ],
+    [
+     "30&nbsp;%",
+     34.45
+    ],
+    [
+     "",
+     34.85
+    ],
+    [
+     "en",
+     35.33
+    ],
+    [
+     "2027.",
+     35.65
+    ]
+   ],
+   "who": [
+    "JOACHIM KLEMENT",
+    "Estratega de inversiones"
+   ]
+  },
+  {
+   "t": 38.47,
+   "src": 34.5,
+   "dur": 2.54,
+   "name": 41.26,
+   "out": 43.56,
+   "words": [
+    [
+     "La",
+     38.47
+    ],
+    [
+     "burbuja",
+     38.83
+    ],
+    [
+     "reventará",
+     39.35
+    ],
+    [
+     "en",
+     39.89
+    ],
+    [
+     "2027.",
+     40.17
+    ]
+   ],
+   "who": [
+    "CAPITAL ECONOMICS",
+    "Consultora de análisis macroeconómico"
+   ]
+  }
+ ]
+}
