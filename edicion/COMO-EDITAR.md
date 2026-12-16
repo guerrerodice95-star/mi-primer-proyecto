@@ -84,6 +84,12 @@ Un `<video>` que empieza a mitad de la composición puede salir vacío en su pri
 un fogonazo negro). Arrancarlo 2 fotogramas antes con el primer fotograma repetido (`tpad=start_mode=clone:start_duration=0.0667`)
 y comprobar el brillo del render fotograma a fotograma en ese corte.
 
+## Cortar la voz justo antes de una palabra
+
+Las palabras que acaban en "-te" ("veintisiete", "importante") tienen un silencio corto antes de la "t" que parece el final de la frase:
+si se corta ahí, se pierde el "-te". Buscar el cierre + explosión de la "t" y cortar después de la vocal que la sigue
+(energía por 20 ms + proporción de agudos > 3 kHz). Whisper no sirve para comprobarlo: "completa" el número aunque falte el final.
+
 ## No llamar "Serif" a una fuente
 
 En `hyperframes render` una `@font-face` con `font-family: "Serif"` sale como letra de palo (sin serifa), aunque en `snapshot` se vea bien.
