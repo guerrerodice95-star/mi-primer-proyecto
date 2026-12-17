@@ -31,3 +31,8 @@ Origen de cada foto (Wikimedia Commons solo tiene foto libre de Paul Tudor Jones
 | Leon Cooperman | miniatura de su entrevista en OneWire (YouTube `bkp9CSuADHw`) |
 | Joachim Klement | miniatura del CFA Institute (YouTube `YPl6jqLZptg`) |
 Las de YouTube son fotos de prensa/entrevistas (no libres); se usan pequeñas, como retrato de quién dice la cita.
+
+## v3 · sin cortar los nombres (pedido: "no me cortes los nombres, que los lea")
+Bruto seguido de principio a fin (41,2 s con 0,9 s congelados al final para la pastilla): se oye a Unai decir cada nombre y la medalla
+gira justo cuando empieza a decirlo (4,02 · 10,78 · 16,46 · 24,52 · 28,10 · 32,97 · 36,94 s, medidos). `build.py` con `FULL = True`.
+La música va por debajo de la voz todo el rato; los golpes caen en cada nombre.
