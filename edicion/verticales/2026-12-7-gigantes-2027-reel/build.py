@@ -31,44 +31,28 @@ WHO = [  # iniciales, nombre, oficio (icono + texto)
     ("CE", "CAPITAL ECONOMICS", "🏢", "Consultora macroeconómica"),
 ]
 NAME, TAIL = 1.35, 0.9
+FULL = True   # v3: Unai quiere que se oigan los nombres → bruto seguido, sin cortes
+NAMES = [4.02, 10.78, 16.46, 24.52, 28.10, 32.97, 36.94]  # inicio de cada nombre en el bruto (medido)
 qw = json.load(open(f"{D}/qwords.json"))
 
 # ---------- línea de tiempo ----------
-L, t = [], 0.0
+L = []
 for i, (a, b) in enumerate(K):
-    dur = round(b - a, 3)
-    words = [[TXT[i][k], round(t + qw[i][k][1], 3)] for k in range(len(TXT[i]))]
-    item = {"t": round(t, 3), "src": a, "dur": dur, "words": words}
-    if i < len(WHO):
-        item["name"] = round(t + dur, 3); item["who"] = WHO[i]; t += dur + NAME
-    else:
-        t += dur
+    words = [[TXT[i][k], round(a + qw[i][k][1], 3)] for k in range(len(TXT[i]))]
+    item = {"t": a, "src": a, "dur": round(b - a, 3), "words": words}
+    if i < len(WHO): item["name"] = NAMES[i]; item["who"] = WHO[i]
     L.append(item)
-DUR = round(t + TAIL, 2)
+DUR = round(40.32 + TAIL, 2)
 json.dump({"dur": DUR, "L": L}, open(f"{D}/linea.json", "w"), ensure_ascii=False, indent=1)
 
-# ---------- cámara: tramos + imagen congelada durante cada nombre ----------
-os.makedirs(f"{D}/assets", exist_ok=True); tmp = f"{D}/.tmp"; os.makedirs(tmp, exist_ok=True)
+# ---------- cámara y voz: el bruto seguido (sin cortes) ----------
+os.makedirs(f"{D}/assets", exist_ok=True)
 TAG = ["-color_primaries", "smpte170m", "-color_trc", "smpte170m", "-colorspace", "smpte170m", "-color_range", "tv"]
-parts = []
-for i, q in enumerate(L):
-    hold = NAME if "name" in q else TAIL
-    out = f"{tmp}/p{i}.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(q["src"]), "-t", str(q["dur"]), "-i", RAW, "-an",
-                    "-vf", f"crop=1728:1664:0:704,scale=1080:1040:flags=lanczos,fps=30,tpad=stop_mode=clone:stop_duration={hold},format=yuv420p",
-                    "-c:v", "libx264", "-crf", "15", "-preset", "medium", *TAG, out], check=True)
-    parts.append(out)
-open(f"{tmp}/list.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{tmp}/list.txt", "-c", "copy", f"{D}/assets/cam.mp4"], check=True)
-
-# ---------- voz ----------
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", RAW, "-an", "-vf", f"crop=1728:1664:0:704,scale=1080:1040:flags=lanczos,fps=30,tpad=stop_mode=clone:stop_duration={TAIL},format=yuv420p",
+                "-c:v", "libx264", "-crf", "15", "-preset", "medium", *TAG, f"{D}/assets/cam.mp4"], check=True)
 sr, v = wf.read(VOZ); v = v.astype(np.float64) / 32768
 if v.ndim > 1: v = v.mean(1)
-N = int(DUR * SR); voice = np.zeros(N)
-for q in L:
-    seg = v[int(q["src"] * SR): int((q["src"] + q["dur"]) * SR)].copy()
-    f = int(0.015 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
-    i0 = int(q["t"] * SR); voice[i0:i0 + len(seg)] += seg[:N - i0]
+N = int(DUR * SR); voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]
 wf.write(f"{D}/assets/voz.wav", SR, (np.clip(voice, -1, 1) * 32767).astype(np.int16))
 
 # ---------- música original (sintetizada aquí, sin copyright; mismo motor que la intro 2027) ----------
@@ -110,8 +94,7 @@ for qi, q in enumerate([q for q in L if "name" in q]):
     if i0 - rn > 0: hits[i0 - rn:i0] += riser
 music = lp(hp(verb(pad + drone, 0.4) + verb(hits, 0.3) + beat, 28), 9000)
 duck = np.full(N, 1.0)
-for q in L:
-    a, b = int(max(0, q["t"] - 0.1) * SR), int((q["t"] + q["dur"] + 0.08) * SR); duck[a:b] = 0.42
+duck[: int(40.4 * SR)] = 0.42
 k = int(0.12 * SR); duck = np.convolve(duck, np.ones(k) / k, mode="same"); music *= duck
 fade = int(TAIL * SR); music[-fade:] *= np.linspace(1, 0, fade) ** 1.3
 music = music / np.abs(music).max() * 0.89
