@@ -17,3 +17,17 @@ Unai lo dejó a mi elección ("te dejo a ti a ver qué haces"). Idea: **"¿quié
   se pueden meter dentro de las medallas.
 
 Regenerar: `python3 build.py bruto voz48.wav` → `python3 mezclar.py` → loudnorm −14 → `hyperframes render --video-frame-format png` → unir audio.
+
+## v2 · caras reales en las medallas (pedido de Unai)
+Al girar, la medalla muestra la foto del inversor dentro del aro dorado (`assets/foto_XX.png`, 460 px, recortados con BiRefNet sobre fondo
+dorado oscuro uniforme; script `fotos/cutone.py`). Capital Economics es una empresa: sigue con sus iniciales "CE".
+Origen de cada foto (Wikimedia Commons solo tiene foto libre de Paul Tudor Jones; la API de Commons estaba bloqueada para este servidor):
+| Medalla | Foto |
+|---|---|
+| Stanley Druckenmiller | miniatura de su entrevista en Bloomberg Television (YouTube `9kH01CNISeQ`) |
+| Paul Tudor Jones | Wikimedia Commons `File:Paul_Tudor_Jones_2006.jpg` (licencia libre) |
+| Michael Burry | miniatura de YouTube `wT-XREXEt-U` (su foto de prensa con gafas) |
+| Ray Dalio | miniatura de su entrevista de la Academy of Achievement 2012 (YouTube `ALNpNA93qw8`) |
+| Leon Cooperman | miniatura de su entrevista en OneWire (YouTube `bkp9CSuADHw`) |
+| Joachim Klement | miniatura del CFA Institute (YouTube `YPl6jqLZptg`) |
+Las de YouTube son fotos de prensa/entrevistas (no libres); se usan pequeñas, como retrato de quién dice la cita.
