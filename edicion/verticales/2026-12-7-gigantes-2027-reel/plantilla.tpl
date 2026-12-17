@@ -28,7 +28,7 @@
       .n span { position: absolute; inset: 0; border-radius: 999px; background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1a1408; font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; opacity: 0; }
       /* medalla 3D */
       .q { position: absolute; left: 0; top: 0; width: 1080px; height: 880px; }
-      .coin { position: absolute; left: 50%; top: 212px; width: 250px; height: 250px; margin-left: -125px; perspective: 1000px; }
+      .coin { position: absolute; left: 50%; top: 196px; width: 280px; height: 280px; margin-left: -140px; perspective: 1000px; }
       .flip { position: absolute; inset: 0; transform-style: preserve-3d; }
       .face { position: absolute; inset: 0; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
       .front { background: radial-gradient(circle at 35% 30%, #5b5148 0%, #1d1915 62%, #0d0b09 100%);
@@ -38,6 +38,8 @@
         box-shadow: inset 0 0 0 9px #e8c063, inset 0 0 0 13px #8a6220, inset 0 -14px 30px rgba(90,55,10,0.6), 0 18px 44px rgba(0,0,0,0.7), 0 0 70px rgba(240,212,136,0.55); }
       .back span { font-family: "Anton"; font-size: 108px; line-height: 1; letter-spacing: 0.02em; color: #5e3f0d; text-shadow: 0 2px 0 #ffeeb0, 0 -2px 0 rgba(60,35,5,0.6); }
       .back span.s3 { font-size: 88px; }
+      .back img { position: absolute; left: 13px; top: 13px; width: calc(100% - 26px); height: calc(100% - 26px); border-radius: 50%; object-fit: cover; }
+      .back .ring { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 13px #d9ae4f, inset 0 0 0 16px #7a5418, inset 0 0 26px 16px rgba(0,0,0,0.45); pointer-events: none; }
       .badge { position: absolute; right: -6px; bottom: 4px; width: 86px; height: 86px; border-radius: 50%; background: #15110d; border: 4px solid var(--gold-hi);
         display: flex; align-items: center; justify-content: center; font-size: 46px; box-shadow: 0 8px 20px rgba(0,0,0,0.6); transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
       .shine { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
@@ -99,6 +101,7 @@
       tl.fromTo("#grain", { backgroundPosition: "0px 0px" }, { backgroundPosition: `${Math.round(DUR * 12) * 173}px ${Math.round(DUR * 12) * 97}px`, duration: DUR, ease: `steps(${Math.round(DUR * 12)})` }, 0);
       tl.fromTo("#glow", { opacity: 0.6 }, { opacity: 1, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(DUR / 2.6) }, 0);
       const Q = L.filter((q) => q.who), E = L[L.length - 1];
+      const PH = ["SD", "PTJ", "MB", "RD", "LC", "JK"];  // fotos reales en la medalla (CE es una empresa: iniciales)
       // contador 1/7 … 7/7 (cada número entra con su frase; sale con el contenedor)
       Q.forEach((q, i) => {
         const n = document.createElement("div"); n.className = "n"; n.innerHTML = `<span>${i + 1}/7</span>`; $("#cnt").appendChild(n);
@@ -112,7 +115,7 @@
         const [ini, name, emo, role] = q.who;
         const w = document.createElement("div"); w.className = "q";
         w.innerHTML = `<div class="coin"><div class="flip"><div class="face front"><span>?</span></div>
-            <div class="face back"><span class="${ini.length > 2 ? "s3" : ""}">${ini}</span><div class="shine"><i></i></div></div><div class="badge">${emo}</div></div></div>
+            <div class="face back">${PH.includes(ini) ? `<img src="assets/foto_${ini}.png"><div class="ring"></div>` : `<span class="${ini.length > 2 ? "s3" : ""}">${ini}</span>`}<div class="shine"><i></i></div></div><div class="badge">${emo}</div></div></div>
           <div class="qtw"><div class="qt${q.words.length > 12 ? " long" : ""}"></div></div>
           <div class="who"><div class="nm">${name}</div><div class="rl"><em>${emo}</em><b>${role}</b></div></div>`;
         const qt = w.querySelector(".qt"); const spans = [];
@@ -123,7 +126,7 @@
         spans.forEach(([sp, s]) => tl.fromTo(sp, { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, s - 0.05));
         tl.fromTo(w.querySelector(".qtw"), { opacity: 1 }, { opacity: 0, duration: 0.2 }, q.name);
         tl.fromTo(w.querySelector(".flip"), { rotationY: 0 }, { rotationY: 180, duration: 0.6, ease: "back.out(1.4)" }, q.name);
-        tl.fromTo(w.querySelector(".shine i"), { x: 0 }, { x: 520, duration: 0.7, ease: "power2.inOut" }, q.name + 0.45);
+        tl.fromTo(w.querySelector(".shine i"), { x: 0 }, { x: 580, duration: 0.7, ease: "power2.inOut" }, q.name + 0.45);
         tl.fromTo(w.querySelector(".who"), { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, q.name + 0.15);
         tl.fromTo(w, { opacity: 1 }, { opacity: 0, duration: 0.18 }, out - 0.18);
       });
