@@ -1,6 +1,6 @@
 // uso: node grabar.js test t1 t2 ... | node grabar.js all  → anim.mp4 (1080x1320, 30 fps, 45 s)
 const { chromium } = require('playwright'); const fs = require('fs'), { spawn } = require('child_process');
-const DUR = 45.0, FPS = 30, mode = process.argv[2];
+const DUR = 45.0, FPS = 60, mode = process.argv[2];
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1320 } });
   await p.goto('file://' + __dirname + '/anim.html'); await p.waitForSelector('body[data-ready]');

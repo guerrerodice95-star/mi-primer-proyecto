@@ -111,13 +111,15 @@ window.draw = (t) => {
   if (t >= 1.9) { const a = seg(t, 1.9, 2.4); coin(452, 70, 15, a); txt('BITCOIN  ·  BTC', 476, 79, F(700, 22), '#8e8983', 'left', 4, a); }
 
   const z = zoomAt(t);
-  const iYou = stepAt(t), you = STEPS[iYou];
+  // posición continua entre escalones (antes saltaba cada 0,2 s)
+  const sF = clamp((t - T0) / DT, 0, STEPS.length - 1), i0 = Math.floor(sF), fr = sF - i0, i1 = Math.min(i0 + 1, STEPS.length - 1);
+  const iYou = i0, youWX = wx(i0) + fr * 22, youP = lerp(STEPS[i0][1], STEPS[i1][1], ease(fr)), you = [youWX, youP];
   // ancla de cámara: el peón "tú"
   let ax = 600, ay = 860;
   if (t < 6) { ax = lerp(540 + 75, 600, seg(t, 4.5, 6)); }
   // vista final completa (38–40 s)
   const ov = seg(t, 37.6, 38.8);
-  const camX = (wxv) => ax + (wxv - wx(iYou)) * z, camY = (p) => ay + (wy(p) - wy(you[1])) * z;
+  const camX = (wxv) => ax + (wxv - youWX) * z, camY = (p) => ay + (wy(p) - wy(youP)) * z;
   // encuadre general: todo el recorrido
   const minX = 0, maxX = wx(STEPS.length - 1), minP = 30000, maxP = 305000;
   const zo = Math.min(820 / (maxX - minX), 820 / ((maxP - minP) * K));
@@ -141,18 +143,25 @@ window.draw = (t) => {
       g.fillStyle = col; const mh = Math.max(3, 14 * zs), hh = Math.max(mh, Math.abs(y2 - y1)), yt = Math.abs(y2 - y1) < mh ? (y1 + y2) / 2 - mh / 2 : Math.min(y1, y2);
       g.fillRect(sx, yt, Math.max(2, (sx2 - sx) * 0.86), hh);
     }
+    if (i1 > i0 && fr > 0) {  // el escalón siguiente aparece poco a poco
+      const [x, p] = STEPS[i1], pp = STEPS[i0][1], sx = SX(x), sx2 = SX(x + 22);
+      const y1 = SY(pp), y2 = SY(lerp(pp, p, ease(fr))), col = p > pp + 1 ? GREEN : p < pp - 1 ? RED : '#8a8a8a';
+      const mh = Math.max(3, 14 * zs), hh = Math.max(mh, Math.abs(y2 - y1)), yt = Math.abs(y2 - y1) < mh ? (y1 + y2) / 2 - mh / 2 : Math.min(y1, y2);
+      g.save(); g.globalAlpha = Math.min(1, fr * 2); g.fillStyle = col; g.fillRect(sx, yt, Math.max(2, (sx2 - sx) * 0.86 * Math.min(1, fr * 1.6)), hh); g.restore();
+    }
     // "alguien" vende: línea de efectivo plana
     const sold = t >= SELL_T;
     const iS = sold ? SELL_I : iYou;
     if (sold) {
-      const x0 = SX(wx(SELL_I) + 22) - 150 * clamp(zs * 0.95, 0.22, 0.95) * (1 - ov) + 70 * clamp(zs * 0.95, 0.22, 0.95), x1 = SX(wx(iYou) + 22), y = SY(70000);
+      const x0 = SX(wx(SELL_I) + 22) - 150 * clamp(zs * 0.95, 0.22, 0.95) * (1 - ov) + 70 * clamp(zs * 0.95, 0.22, 0.95), x1 = SX(youWX + 22), y = SY(70000);
       g.strokeStyle = 'rgba(140,140,140,0.55)'; g.setLineDash([6, 6]); g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); g.setLineDash([]);
       txt('EFECTIVO', x0 + 30, y - 12, F(700, 17), '#8b8781', 'left', 3, seg(t, 12.6, 13.1) * (1 - ov));
     }
     // peones
     const ps = clamp(zs * 0.95, 0.22, 0.95);
-    const sxY = SX(wx(iYou) + 11), syY = SY(you[1]);
-    const someX = SX(wx(iS) + 11) - 150 * ps * (1 - ov), someY = SY(STEPS[iS][1]);
+    const sxY = SX(youWX + 11), syY = SY(youP);
+    const someWX = sold ? wx(SELL_I) : youWX, someP = sold ? 70000 : youP;
+    const someX = SX(someWX + 11) - 150 * ps * (1 - ov), someY = SY(someP);
     const fadeSome = t < 37.6 ? 1 - seg(t, 23.2, 24.2) : seg(t, 37.8, 38.6);   // "alguien" sale de cuadro y vuelve en la vista final
     pawn(someX, someY, ps, appear * fadeSome);
     pawn(sxY, syY, ps, appear);
@@ -169,7 +178,7 @@ window.draw = (t) => {
     if (t >= 37.8) { lab('ALGUIEN', someX, someY + 34, seg(t, 37.8, 38.4)); lab('TÚ', sxY, syY + 34, seg(t, 37.8, 38.4)); }
     // precio grande
     if (t >= 3.0 && t < 37.6) {
-      const pYou = you[1], ch = (pYou / 100000 - 1) * 100;
+      const pYou = youP, ch = (pYou / 100000 - 1) * 100;
       const a = seg(t, 3.0, 3.5) * (1 - seg(t, 37.0, 37.6));
       if (t < SELL_T + 0.3) {
         const cx = t < 6 ? W / 2 : sxY - 75 * ps, cy = t < 6 ? 445 : syY - 205 * ps - 40;
