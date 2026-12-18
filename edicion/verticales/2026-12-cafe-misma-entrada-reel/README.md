@@ -14,3 +14,8 @@ dibujado fotograma a fotograma; `node animacion/grabar.js all` → `anim.mp4` 10
   firma final "@TheCryptons_" + aviso "Escenario hipotético…" y crédito pequeño "Idea original: Zetoshi Explain".
 - Primer fotograma con la moneda (portada). Marca de agua "@TheCryptons_" al 5 % (blanca, fondo oscuro). Pastilla de Instagram al final.
 - Audio: la música del reel original, normalizada a −14 LUFS.
+
+## v2 · fluido (pedido: "no lo siento fluido, se siente a saltos")
+Antes la cámara y los peones avanzaban de escalón en escalón (cada 0,2 s = 6 fotogramas quietos). Ahora la posición es continua entre
+escalones (el escalón nuevo crece poco a poco) y todo va a **60 fps** como el original: `grabar.js` a 60 fps y
+`hyperframes render --fps 60`. Comprobado: ningún fotograma repetido en las partes con movimiento.
