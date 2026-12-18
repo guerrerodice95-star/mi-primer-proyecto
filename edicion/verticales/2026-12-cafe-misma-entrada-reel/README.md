@@ -19,3 +19,10 @@ dibujado fotograma a fotograma; `node animacion/grabar.js all` → `anim.mp4` 10
 Antes la cámara y los peones avanzaban de escalón en escalón (cada 0,2 s = 6 fotogramas quietos). Ahora la posición es continua entre
 escalones (el escalón nuevo crece poco a poco) y todo va a **60 fps** como el original: `grabar.js` a 60 fps y
 `hyperframes render --fps 60`. Comprobado: ningún fotograma repetido en las partes con movimiento.
+
+## v3 · se ven los dos todo el rato (pedido de Unai)
+- Tras la venta, la cámara **encuadra a los dos peones**: "alguien" se queda en plano a 70.000 $ (línea de EFECTIVO) mientras "tú"
+  sigue bajando, y luego se ve a los dos durante la subida (antes "alguien" salía de cuadro).
+- "VENDIDO" → "😊 CONTENTO DE HABER VENDIDO" (desde 13,4 s) → "😊 CONTENTO CON SUS 70.000 $" durante la subida.
+- "Tú": "SIGUES AGUANTANDO." en la caída y "🤑 AGUANTASTE Y TE HAS FORRADO" al pasar de 200.000 $.
+- Etiquetas con fondo oscuro sólido (se leen aunque pase el gráfico por detrás) y sin salirse por los lados.
