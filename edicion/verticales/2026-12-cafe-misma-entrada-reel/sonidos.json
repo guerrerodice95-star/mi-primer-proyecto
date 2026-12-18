@@ -1,0 +1,17 @@
+[
+ {
+  "sonido": "pop",
+  "segundo": 42.25,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "click",
+  "segundo": 42.97,
+  "volumen": 0.15
+ },
+ {
+  "sonido": "click",
+  "segundo": 43.57,
+  "volumen": 0.15
+ }
+]
