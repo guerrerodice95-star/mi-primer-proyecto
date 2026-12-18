@@ -1,0 +1,52 @@
+[
+ {
+  "sonido": "swish",
+  "segundo": 3.0,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "swish",
+  "segundo": 19.2,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "swish",
+  "segundo": 35.2,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "swish",
+  "segundo": 53.3,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "swish",
+  "segundo": 65.9,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "swish",
+  "segundo": 76.3,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "swish",
+  "segundo": 87.1,
+  "volumen": 0.07
+ },
+ {
+  "sonido": "pop",
+  "segundo": 90.53,
+  "volumen": 0.12
+ },
+ {
+  "sonido": "click",
+  "segundo": 91.25,
+  "volumen": 0.15
+ },
+ {
+  "sonido": "click",
+  "segundo": 91.83,
+  "volumen": 0.15
+ }
+]
