@@ -23,6 +23,8 @@
       #panel { position: absolute; left: 0; top: 860px; width: 1080px; height: 880px; overflow: hidden; background: #e7e7e7; }
       #scrw { position: absolute; left: 0; top: 0; width: 2166px; height: 1296px; transform-origin: 0 0; }
       #scr { position: absolute; left: 0; top: 0; width: 2166px; height: 1296px; }
+      #ffs { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cw.low { top: 1330px; }
       #edge { position: absolute; left: 0; top: 856px; width: 1080px; height: 4px; background: linear-gradient(90deg, transparent, var(--gold-hi), transparent); box-shadow: 0 0 18px rgba(240,212,136,0.6); }
       /* chips */
       .chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 10px 24px 10px 14px; border-radius: 999px; white-space: nowrap;
@@ -57,8 +59,9 @@
       <div id="panel"><div id="scrw"><video id="scr" class="clip" data-start="0" data-duration="__DUR__" data-track-index="1" src="assets/screen.mp4" muted playsinline></video></div></div>
       <div id="edge" class="clip" data-start="0" data-duration="__DUR__" data-track-index="2"></div>
       <div id="chips" class="clip" data-start="0" data-duration="__DUR__" data-track-index="3" style="position:absolute;inset:0;"></div>
+      <video id="ffs" class="clip" data-start="5.693" data-duration="2.907" data-media-start="0" data-track-index="6" src="assets/facefull.mp4" muted playsinline></video>
       <div id="caps" class="clip" data-start="0" data-duration="__DUR__" data-track-index="4"></div>
-      <div id="cta" class="clip" data-start="0" data-duration="__DUR__" data-track-index="5" style="position:absolute;inset:0;">
+      <div id="cta" class="clip" data-start="0" data-duration="__DUR__" data-track-index="7" style="position:absolute;inset:0;">
         <div id="ig"><img src="assets/perfil.png" alt="" /><div id="igName">@TheCryptons_</div><div id="igBtn">Seguir<div class="on">Siguiendo</div></div>
           <div id="igSave"><svg viewBox="0 0 24 24"><path id="bmk" d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div></div>
         <svg id="tap" viewBox="0 0 24 24"><path d="M3 2l17 9.5-7.4 1.6L9.4 20z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
@@ -74,7 +77,7 @@
       const Z = [ // [inicio, fin de la transición, ventana]
         [0, 0, FULL],
         [3.0, 3.8, [760, 1300, 1700]],     // mínimo del ciclo pasado (2018–2019)
-        [8.5, 9.3, FULL],
+        [8.6, 9.4, FULL],
         [19.2, 20.0, [1650, 820, 1550]],   // 0,5 de Fibonacci ≈ 14.600 $
         [25.4, 26.2, FULL],
         [35.2, 36.0, [1900, 1060, 1800]],  // ahora: mismo punto, zona de suelo
@@ -107,25 +110,24 @@
         for (let i = 1; i < F.length; i++) { if (t <= F[i].t) { const u = (t - F[i - 1].t) / (F[i].t - F[i - 1].t); x = F[i - 1].x + (F[i].x - F[i - 1].x) * u; break; } x = F[i].x; }
         return Math.max(-(1430 - 1080), Math.min(0, 540 - x));
       }
-      const ZF0 = 5.55, ZF1 = 8.5;   // corte seco a 1,22 en la pausa antes de "quién", acercamiento suave y vuelta seca en "si yo"
-      function faceScale(t) { return t >= ZF0 && t < ZF1 ? 1.22 + 0.06 * (t - ZF0) / (ZF1 - ZF0) : 1; }
+      // "quién pudiera…": cara a pantalla completa de 5,76 s (pausa) a 8,6 s (corte que ya trae el bruto) → un solo salto en cada lado
       const P = { t: 0 };
       function apply(t) {
         const [tx, ty, s] = view(t);
         gsap.set("#scrw", { x: tx, y: ty, scale: s });
         gsap.set("#track", { x: faceX(t) });
-        gsap.set("#fw", { scale: faceScale(t) });
       }
       tl.fromTo(P, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => apply(P.t) }, 0);
       apply(0);
       // ---------- chips: qué gráfico es y el dato de cada zoom ----------
       const mk = (html, cls, st) => { const w = document.createElement("div"); w.style.cssText = "position:absolute;inset:0;"; const d = document.createElement("div"); d.className = cls; d.style.cssText = st; d.innerHTML = html; w.appendChild(d); $("#chips").appendChild(w); return [w, d]; };
       const show = (html, cls, st, t0, t1) => { const [w, d] = mk(html, cls, st); tl.fromTo(d, { opacity: 0, scale: 0.7, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, t0); tl.set(w, { opacity: 0 }, t1); };
-      show("<i>₿</i><b>BITCOIN</b>", "chip", "left:30px;top:880px;", 0.01, 46.0);
+      show("<i>₿</i><b>BITCOIN</b>", "chip", "left:30px;top:880px;", 0.01, 5.76);
+      show("<i>₿</i><b>BITCOIN</b>", "chip", "left:30px;top:880px;", 8.6, 46.0);
       show("<i>📈</i><b>S&amp;P 500</b>", "chip", "left:30px;top:880px;", 46.0, 70.8);
       show("<i>💻</i><b>NASDAQ 100</b>", "chip", "left:30px;top:880px;", 70.8, DUR);
       const tag = (txt, t0, t1, green) => show(txt, "tag" + (green ? " green" : ""), "top:1630px;transform:translateX(-50%);", t0, t1);
-      tag("Mínimo ciclo pasado · 3.200 $", 4.0, 8.4);
+      tag("Mínimo ciclo pasado · 3.200 $", 4.0, 5.76);
       tag("0,5 Fibonacci ≈ 14.600 $", 22.4, 25.3);
       tag("Mismo punto: 0,5 → zona de suelo", 38.6, 45.6, true);
       tag("Retroceso al 0,5 · 4.800 pts", 56.6, 60.5);
@@ -135,7 +137,7 @@
       // ---------- subtítulos ----------
       const G = __G__;
       G.forEach((g) => {
-        const wrap = document.createElement("div"); wrap.className = "cw"; const e = document.createElement("div"); e.className = "cg"; wrap.appendChild(e);
+        const wrap = document.createElement("div"); wrap.className = g.w[0][1] >= 5.7 && g.w[0][1] < 8.55 ? "cw low" : "cw"; const e = document.createElement("div"); e.className = "cg"; wrap.appendChild(e);
         const ws = g.w.map(([t, s, st]) => { const sp = document.createElement("span"); sp.className = "w" + (st ? " " + st : ""); sp.textContent = t; e.appendChild(sp); return [sp, s]; });
         $("#caps").appendChild(wrap);
         tl.fromTo(e, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: Math.max(0.04, Math.min(0.15, g.e - g.w[0][1] - 0.02)), ease: "power2.out" }, g.w[0][1]);

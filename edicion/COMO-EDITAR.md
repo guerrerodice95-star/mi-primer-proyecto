@@ -116,6 +116,12 @@ Si el bruto SÍ viene etiquetado bt709 (p. ej. el del café), convertirlo pasand
 `scale=1080:600:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt709,format=gbrp,scale=flags=accurate_rnd+full_chroma_int:out_color_matrix=bt601:out_range=tv,format=yuv420p`
 (con la conversión directa yuv→yuv la cara salía ~2 niveles más oscura).
 
+## Cortes que ya trae el bruto
+
+Unai a veces graba con cortes ya hechos (quita pausas). Antes de poner un cambio de plano o un zoom, buscar esos cortes
+(diferencia entre fotogramas del bruto) y **hacer coincidir** nuestro cambio con el suyo: si caen a 0,1 s se ven dos saltos seguidos
+("trompicones"). Ejemplo: `verticales/2026-12-fibonacci-btc-sp-nasdaq-reel/` v2.
+
 ## Animaciones fluidas
 
 Si algo avanza "por pasos" (velas, escalones), interpolar la posición entre paso y paso; si la cámara salta con cada paso, se nota a
