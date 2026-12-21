@@ -43,6 +43,7 @@ Lo que le gusta a Unai, aprendido de sus correcciones. **Leer antes de editar cu
 - **No acercar demasiado** a pantalla completa: si se ve solo la cara (sin hombros) está mal. Con brutos 1728 de ancho mostrar ~1.100–1.200 px de ancho de origen; si queda hueco abajo, usarlo para rótulos y subtítulos.
 - **Nada de huecos vacíos:** si al principio solo habla (aún no explica el gráfico), va a pantalla completa con motions de cristal; el gráfico entra cuando lo usa.
 - **El final del reel, con la cara a pantalla completa** (sin margen ni franja abajo).
+- **Todos los reels llevan el CTA final** (pastilla Seguir → Siguiendo + Guardar), también los de tarjetas sin voz ("falta el cta final"): en los últimos ~2,75 s, debajo del texto de la última tarjeta. Ejemplo: `verticales/2026-12-ceos-infidelidades-reel/` v2.
 - Si el bruto trae zooms a saltos, compensarlos para que el movimiento sea suave (sin "tirones").
 - **Primer plano:** cara centrada y cabeza completa (sin cortar el pelo).
 - **La cabeza siempre en el centro horizontal.** Si se mueve en el plano, usar seguimiento de cara (`herramientas/seguir_cara.py`, 10 muestras/s, suavizado 0,5 s) en vez de un encuadre fijo.
