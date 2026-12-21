@@ -1,0 +1,62 @@
+[
+ {
+  "sonido": "whoosh",
+  "segundo": 5.65,
+  "volumen": 0.5
+ },
+ {
+  "sonido": "pop",
+  "segundo": 6.33,
+  "volumen": 0.45
+ },
+ {
+  "sonido": "ding",
+  "segundo": 7.28,
+  "volumen": 0.35
+ },
+ {
+  "sonido": "whoosh",
+  "segundo": 8.95,
+  "volumen": 0.5
+ },
+ {
+  "sonido": "pop",
+  "segundo": 9.63,
+  "volumen": 0.45
+ },
+ {
+  "sonido": "ding",
+  "segundo": 10.58,
+  "volumen": 0.35
+ },
+ {
+  "sonido": "whoosh",
+  "segundo": 12.25,
+  "volumen": 0.5
+ },
+ {
+  "sonido": "pop",
+  "segundo": 12.81,
+  "volumen": 0.45
+ },
+ {
+  "sonido": "ding",
+  "segundo": 13.76,
+  "volumen": 0.35
+ },
+ {
+  "sonido": "whoosh",
+  "segundo": 15.55,
+  "volumen": 0.5
+ },
+ {
+  "sonido": "impact",
+  "segundo": 16.23,
+  "volumen": 0.55
+ },
+ {
+  "sonido": "glitch",
+  "segundo": 16.73,
+  "volumen": 0.25
+ }
+]
