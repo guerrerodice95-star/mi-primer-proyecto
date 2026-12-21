@@ -32,12 +32,16 @@ groups, cur = [], []
 for i, w in enumerate(W):
     cur.append(w); nxt = W[i + 1] if i + 1 < len(W) else None
     gap = (nxt["s"] - w["e"]) if nxt else 9
-    if not nxt or w["w"][-1] in ".,?" or len(cur) >= 3 or gap > 0.45 or (len(w["w"]) > 10 and len(cur) >= 2):
+    cross = nxt is not None and any(w["s"] < b <= nxt["s"] for b in (5.70, 8.55))  # cortes de plano: pantalla completa 5,76–8,6 s
+    if not nxt or cross or w["w"][-1] in ".,?" or len(cur) >= 3 or gap > 0.45 or (len(w["w"]) > 10 and len(cur) >= 2):
         groups.append(cur); cur = []
 G = []
 for gi, g in enumerate(groups):
     e = groups[gi + 1][0]["s"] if gi + 1 < len(groups) else RAW_DUR
-    G.append({"e": round(min(e, g[-1]["e"] + 0.7), 2), "w": [[x["w"], round(x["s"], 2), STY.get(key(x["w"]), "")] for x in g]})
+    e = min(e, g[-1]["e"] + 0.7)
+    for b in (5.76, 8.6):
+        if g[0]["s"] < b < e: e = b
+    G.append({"e": round(e, 2), "w": [[x["w"], round(x["s"], 2), STY.get(key(x["w"]), "")] for x in g]})
 F = [{"t": round(p["t"], 2), "x": round(p["x"], 1)} for p in face]
 html = open(f"{D}/plantilla.tpl").read().replace("__G__", json.dumps(G, ensure_ascii=False)).replace("__F__", json.dumps(F)).replace("__DUR__", str(DUR))
 open(f"{D}/index.html", "w").write(html)
