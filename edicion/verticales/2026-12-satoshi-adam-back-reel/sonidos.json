@@ -16,6 +16,11 @@
  },
  {
   "sonido": "tick",
+  "segundo": 13.5,
+  "volumen": 0.06
+ },
+ {
+  "sonido": "tick",
   "segundo": 17.9,
   "volumen": 0.06
  },
@@ -47,11 +52,6 @@
  {
   "sonido": "pop",
   "segundo": 36.95,
-  "volumen": 0.08
- },
- {
-  "sonido": "pop",
-  "segundo": 42.7,
   "volumen": 0.08
  },
  {

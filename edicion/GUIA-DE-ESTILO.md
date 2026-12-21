@@ -13,6 +13,10 @@ Lo que le gusta a Unai, aprendido de sus correcciones. **Leer antes de editar cu
   `contrast(1.08) saturate(1.05) brightness(1.06)` y se probó otro ajuste con menos naranja: ya no. Ver "No cambiar el color de la persona" en `COMO-EDITAR.md`.
 - **Vídeos "naturales" (los de fotos, con luz de exterior): no tocar su color.** Si solo hay que poner gráficos encima, montarlos sobre el bruto
   original sin filtro (ver `COMO-EDITAR.md`, "Gráficos encima sin tocar la imagen"). Ejemplo: `verticales/2026-11-titulares-miedo-trozo/`.
+- **Excepción: bruto que sale pálido / lavado** ("arregla un poco el color, se ve muy pálido. Pero no te pases"): corrección suave en ffmpeg
+  al preparar el clip, nunca filtro CSS: `eq=contrast=1.06:saturation=1.18:gamma=0.96,colorbalance=rs=0.02:bs=-0.02:rm=0.02:bm=-0.02`
+  (un pelín más vivo y cálido). Ejemplo: `verticales/2026-12-satoshi-adam-back-reel/` v2.
+- **Tweets en pantalla:** subrayar cada frase cuando se lee; la pregunta a la que se responde, en **rojo**; la respuesta, en amarillo.
 
 ## Ritmo y cantidad de efectos
 
