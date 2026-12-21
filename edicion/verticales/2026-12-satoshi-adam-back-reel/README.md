@@ -10,7 +10,14 @@
 - Subtítulos de 3 palabras con palabras clave en color; CTA de seguir/guardar al final.
 
 ## Cómo regenerar
-1. Poner `assets/face.mp4` (bruto escalado a 1556x2766, 30 fps, smpte170m, con 1,2 s de cola).
+1. Poner `assets/face.mp4`: bruto a 1556x2766, 30 fps, smpte170m, 1,2 s de cola y corrección suave de color
+   `eq=contrast=1.06:saturation=1.18:gamma=0.96,colorbalance=rs=0.02:bs=-0.02:rm=0.02:bm=-0.02`.
 2. `python3 gen.py` → `index.html`.
 3. `hyperframes render --video-frame-format png -o visual.mp4 .`
 4. `mezclar_audio.py --original voz.wav --render visual.mp4 --sonidos sonidos.json ...`
+
+## v2 (correcciones)
+- Quitada la tarjeta "CONFIANZA TOTAL".
+- Logo real de Bitcoin en la tarjeta "+1 MILLÓN DE BTC".
+- La pregunta del tweet ("What do you guys think… Satoshi's coins?") se subraya en rojo cuando dices "la pregunta" (13,5 s).
+- Color: estaba pálido; corrección suave (un poco más de contraste, saturación y calidez).

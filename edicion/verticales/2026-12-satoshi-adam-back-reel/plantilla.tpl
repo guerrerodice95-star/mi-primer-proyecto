@@ -23,11 +23,13 @@
         border: 1.5px solid rgba(255,255,255,0.32); box-shadow: 0 24px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.35); }
       .glass .k { font-weight: 900; font-size: 64px; color: #fff; line-height: 1.05; letter-spacing: -0.01em; }
       .glass .k em { font-style: normal; color: var(--gold-hi); }
+      .glass .k .logo { width: 62px; height: 62px; vertical-align: -9px; margin-right: 14px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4)); }
       .glass .k .r { color: #ff7a7e; } .glass .k .gr { color: #6fe0a6; }
       .glass .d { margin-top: 10px; font-weight: 800; font-size: 34px; color: #f0e6d0; }
       #tw { position: absolute; left: 130px; top: __TWTOP__px; width: 820px; border-radius: 26px; overflow: hidden; box-shadow: 0 26px 70px rgba(0,0,0,0.65); border: 2px solid rgba(255,255,255,0.18); }
       #tw img { display: block; width: 820px; }
       .hl { position: absolute; background: rgba(255,214,64,0.38); border-radius: 6px; transform-origin: 0 50%; mix-blend-mode: screen; }
+      .hl.red { background: rgba(255,60,60,0.55); }
       .ul { position: absolute; height: 5px; background: #ffd640; border-radius: 3px; transform-origin: 0 50%; box-shadow: 0 0 12px rgba(255,214,64,0.8); }
       /* subtítulos a la altura del pecho; bajan mientras está el tweet */
       #caps { position: absolute; inset: 0; pointer-events: none; }
@@ -82,19 +84,19 @@
         tl.fromTo(c, { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, t0);
         tl.set(w, { opacity: 0 }, t1); return c;
       };
-      card("₿ +1 MILLÓN <em>DE BTC</em>", "+50.000 M$ sin moverse desde sus inicios", 1.56, 8.08);
+      card("<img class='logo' src='assets/btc.png'>+1 MILLÓN <em>DE BTC</em>", "+50.000 M$ sin moverse desde sus inicios", 1.56, 8.08);
       card("ADAM <em>BACK</em>", "de los primeros en hablar con Satoshi", 8.08, 12.35);
       card("MOVER <span class='r'>≠</span> VENDER", "🛡️ sería protegerlas del ataque cuántico", 26.16, 32.28);
       card("<span class='r'>😨 MIEDO:</span> QUE VENDA", "lo que siempre ha temido el mercado", 32.28, 35.8);
       card("<span class='gr'>🛡️ SI LAS PROTEGE…</span>", "la lectura cambia por completo", 36.9, 42.68);
-      card("CONFIANZA <em>TOTAL</em>", "en Bitcoin a largo plazo", 42.68, 46.04);
       // ---------- tweet de Adam Back con subrayados ----------
       const TW0 = 12.4, TW1 = 26.0, K = 820 / 593;
       const tw = lay(`<div id="tw"><img src="assets/tweet_adam.png"></div>`); const box = tw.firstChild;
-      const hl = (x0, y0, x1, y1, t) => { const d = document.createElement("div"); d.className = "hl"; d.style.cssText = `left:${x0 * K - 4}px;top:${y0 * K - 3}px;width:${(x1 - x0) * K + 8}px;height:${(y1 - y0) * K + 6}px;`; box.appendChild(d);
+      const hl = (x0, y0, x1, y1, t, red) => { const d = document.createElement("div"); d.className = red ? "hl red" : "hl"; d.style.cssText = `left:${x0 * K - 4}px;top:${y0 * K - 3}px;width:${(x1 - x0) * K + 8}px;height:${(y1 - y0) * K + 6}px;`; box.appendChild(d);
         tl.fromTo(d, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out" }, t); };
       tl.fromTo(box, { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, TW0);
       tl.set(tw, { opacity: 0 }, TW1);
+      hl(62, 31, 482, 47, 13.5, true); // la pregunta: What do you guys think ... Satoshi's coins?
       hl(14, 212, 282, 233, 17.9);    // i think he'll move them :) let's see...
       hl(119, 260, 366, 281, 21.8);   // he's dead, or burned his keys
       hl(116, 283, 250, 303, 24.6);   // pure speculation
