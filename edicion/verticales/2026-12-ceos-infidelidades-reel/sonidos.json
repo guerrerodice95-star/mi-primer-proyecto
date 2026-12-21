@@ -55,8 +55,18 @@
   "volumen": 0.55
  },
  {
-  "sonido": "glitch",
-  "segundo": 16.73,
-  "volumen": 0.25
+  "sonido": "pop",
+  "segundo": 17.75,
+  "volumen": 0.4
+ },
+ {
+  "sonido": "click",
+  "segundo": 18.47,
+  "volumen": 0.45
+ },
+ {
+  "sonido": "click",
+  "segundo": 19.05,
+  "volumen": 0.45
  }
 ]
